@@ -1,0 +1,214 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited\nSPDX-License-Identifier: MIT OR Apache-2.0",
+  "schema": "reallyme.identity.eudi_fcaf_draft_coverage.v1",
+  "source": {
+    "repository": "eudi-doc-functional-conformance-assessment",
+    "branch": "submitted",
+    "previous_commit": "9b48f501f7f9870a0c8d9ed81f16671cdf6458dd",
+    "commit": "814b722db321233aa7094c235a9dd97fa3ded0ba"
+  },
+  "released_baseline": "v0.0.10",
+  "execution_evidence": false,
+  "certification_claim": false,
+  "mapping_status": "related_coverage_requires_case_review",
+  "specifications": {
+    "openid4vp_1_0_errata_1_haip_1_0": {
+      "openid4vp": "1.0 errata set 1",
+      "haip": "1.0"
+    },
+    "sd_jwt_vc_draft_16": {
+      "sd_jwt_vc": "draft-ietf-oauth-sd-jwt-vc-16",
+      "sd_jwt": "RFC 9901"
+    }
+  },
+  "groups": [
+    {
+      "group_id": "vp_token_shape",
+      "specification": "openid4vp_1_0_errata_1_haip_1_0",
+      "related_coverage": [
+        "oidf:vp_dcql_selection",
+        "oidf:vp_verification_flow"
+      ],
+      "case_ids": [
+        "WS_RP_IA_MainInteraction_036",
+        "WS_RP_IA_MainInteraction_037",
+        "WS_RP_IA_MainInteraction_038",
+        "WS_RP_IA_MainInteraction_039",
+        "WS_RP_IA_MainInteraction_040",
+        "WS_RP_IA_MainInteraction_041",
+        "WS_RP_IA_MainInteraction_042"
+      ]
+    },
+    {
+      "group_id": "direct_post_and_redirect",
+      "specification": "openid4vp_1_0_errata_1_haip_1_0",
+      "related_coverage": [
+        "oidf:vp_presentation_flow",
+        "oidf:vp_client_response_binding",
+        "oidf:vp_response_encryption"
+      ],
+      "case_ids": [
+        "WS_RP_IA_MainInteraction_046",
+        "WS_RP_IA_MainInteraction_053",
+        "WS_RP_IA_MainInteraction_054",
+        "WS_RP_IA_MainInteraction_055",
+        "WS_RP_IA_MainInteraction_064",
+        "WS_RP_IA_MainInteraction_066",
+        "WS_RP_IA_MainInteraction_067"
+      ]
+    },
+    {
+      "group_id": "haip_request_integrity",
+      "specification": "openid4vp_1_0_errata_1_haip_1_0",
+      "related_coverage": [
+        "oidf:vp_request_signature",
+        "oidf:vp_client_response_binding"
+      ],
+      "case_ids": [
+        "WS_RP_IA_Supportive_007",
+        "WS_RP_SM_RpIntegrity_024",
+        "WS_RP_SM_RpIntegrity_025",
+        "WS_RP_SM_RpIntegrity_026",
+        "WS_RP_SM_RpIntegrity_CryptographicSignature_007"
+      ]
+    },
+    {
+      "group_id": "vp_response_encryption",
+      "specification": "openid4vp_1_0_errata_1_haip_1_0",
+      "related_coverage": [
+        "oidf:vp_response_encryption"
+      ],
+      "case_ids": [
+        "WS_RP_SM_SessionEncryption_001",
+        "WS_RP_SM_SessionEncryption_002",
+        "WS_RP_SM_SessionEncryption_005",
+        "WS_RP_SM_SessionEncryption_006",
+        "WS_RP_SM_SessionEncryption_007",
+        "WS_RP_SM_SessionEncryption_008",
+        "WS_RP_SM_SessionEncryption_009",
+        "WS_RP_SM_SessionEncryption_010",
+        "WS_RP_SM_SessionEncryption_011",
+        "WS_RP_SM_SessionEncryption_012"
+      ]
+    },
+    {
+      "group_id": "issued_credential_structure",
+      "specification": "sd_jwt_vc_draft_16",
+      "related_coverage": [
+        "taxonomy:credential_formats.core.sd_jwt_vc",
+        "oidf:vp_sd_jwt_disclosure_binding"
+      ],
+      "case_ids": [
+        "WS_AP_MS_CredentialFormats_002a",
+        "WS_AP_MS_CredentialFormats_002b",
+        "WS_AP_MS_CredentialFormats_002c",
+        "WS_AP_MS_CredentialFormats_002d",
+        "WS_AP_MS_Metadata_009",
+        "WS_AP_MS_Metadata_012",
+        "WS_AP_MS_Metadata_019",
+        "WS_AP_SM_IssuerIntegrity_001",
+        "WS_AP_SM_IssuerIntegrity_009",
+        "WS_AP_SM_IssuerIntegrity_011",
+        "WS_AP_SM_IssuerIntegrity_012"
+      ]
+    },
+    {
+      "group_id": "credential_type_metadata",
+      "specification": "sd_jwt_vc_draft_16",
+      "related_coverage": [
+        "taxonomy:credential_formats.core.sd_jwt_vc"
+      ],
+      "case_ids": [
+        "WS_AP_MS_CredentialFormats_005",
+        "WS_AP_MS_CredentialFormats_006",
+        "WS_AP_MS_CredentialFormats_010",
+        "WS_AP_MS_CredentialFormats_011",
+        "WS_AP_MS_CredentialFormats_012",
+        "WS_AP_MS_CredentialFormats_013",
+        "WS_AP_MS_CredentialFormats_014",
+        "WS_AP_MS_CredentialFormats_015",
+        "WS_AP_MS_CredentialFormats_016",
+        "WS_AP_MS_CredentialFormats_017",
+        "WS_AP_MS_CredentialFormats_018",
+        "WS_AP_MS_CredentialFormats_019",
+        "WS_AP_MS_Metadata_026"
+      ]
+    },
+    {
+      "group_id": "reserved_claim_disclosure",
+      "specification": "sd_jwt_vc_draft_16",
+      "related_coverage": [
+        "taxonomy:credential_formats.core.sd_jwt_vc",
+        "oidf:vp_sd_jwt_disclosure_binding"
+      ],
+      "case_ids": [
+        "WS_AP_MS_Metadata_013",
+        "WS_AP_MS_Metadata_014",
+        "WS_AP_MS_Metadata_015",
+        "WS_AP_MS_Metadata_016",
+        "WS_AP_MS_Metadata_017",
+        "WS_AP_MS_Metadata_017a",
+        "WS_AP_MS_Metadata_018"
+      ]
+    },
+    {
+      "group_id": "issuer_signature_and_keys",
+      "specification": "sd_jwt_vc_draft_16",
+      "related_coverage": [
+        "taxonomy:credential_formats.core.sd_jwt_vc",
+        "oidf:vp_credential_integrity"
+      ],
+      "case_ids": [
+        "WS_AP_MS_Metadata_020",
+        "WS_AP_MS_Metadata_021",
+        "WS_AP_MS_Metadata_022",
+        "WS_AP_SM_IssuerIntegrity_002",
+        "WS_AP_SM_IssuerIntegrity_002a",
+        "WS_AP_SM_IssuerIntegrity_003a",
+        "WS_AP_SM_IssuerIntegrity_004",
+        "WS_AP_SM_IssuerIntegrity_005",
+        "WS_AP_SM_IssuerIntegrity_006",
+        "WS_AP_SM_IssuerIntegrity_006c",
+        "WS_AP_SM_IssuerIntegrity_010",
+        "WS_AP_SM_IssuerIntegrity_013",
+        "WS_RP_SM_IssuerIntegrity_001"
+      ]
+    },
+    {
+      "group_id": "sd_jwt_presentation",
+      "specification": "sd_jwt_vc_draft_16",
+      "related_coverage": [
+        "taxonomy:credential_formats.core.sd_jwt_vc",
+        "oidf:vp_sd_jwt_disclosure_binding"
+      ],
+      "case_ids": [
+        "WS_RP_MS_CredentialFormats_004",
+        "WS_RP_MS_CredentialFormats_006",
+        "WS_RP_MS_CredentialFormats_007",
+        "WS_RP_MS_Metadata_001",
+        "WS_RP_MS_Metadata_067"
+      ]
+    },
+    {
+      "group_id": "wallet_consent_and_display",
+      "specification": "sd_jwt_vc_draft_16",
+      "related_coverage": [
+        "taxonomy:eudi_wallet_engineering"
+      ],
+      "case_ids": [
+        "WS_RP_SM_PrivacyMechanisms_001",
+        "WS_RP_UC_Presentation_006"
+      ]
+    },
+    {
+      "group_id": "holder_key_resolution",
+      "specification": "sd_jwt_vc_draft_16",
+      "related_coverage": [
+        "oidf:vp_sd_jwt_key_binding"
+      ],
+      "case_ids": [
+        "WS_RP_SM_PrivacyMechanisms_002"
+      ]
+    }
+  ]
+}

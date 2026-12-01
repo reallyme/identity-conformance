@@ -27,6 +27,18 @@ FCAF remains a pre-1.0 assessment baseline. The issuer Wallet tester targets
 OpenID4VCI draft 13 and is kept only for legacy compatibility. The documentation
 portal is monitored for changes but does not determine a result.
 
+The [FCAF submitted draft mapping](../../plans/eudi/fcaf-draft-coverage.json)
+links 81 case IDs to related protocol and taxonomy coverage. Each case needs a
+review of its prerequisites and expected result before it can be linked to
+execution evidence. The released assessment baseline is `v0.0.10`.
+
+The [protocol revision review](../../plans/eudi/protocol-revision-review.json)
+records the mDL age-selection draft, the issuance draft and ARF changes, the
+untagged Age Verification profile, and the EUDI reference trust cases. Verify
+the source digests with `python3 scripts/verify_eudi_review_plans.py revisions
+--source-repository PATH`. Pass the directory containing the
+`openid-certification` and `eu-digital-identity-wallet` checkouts as `PATH`.
+
 ## Pinning and execution
 
 A pin identifies the reviewed source revision.

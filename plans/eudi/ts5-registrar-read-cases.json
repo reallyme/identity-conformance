@@ -1,0 +1,227 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited\nSPDX-License-Identifier: MIT OR Apache-2.0",
+  "schema": "reallyme.identity.eudi_ts5_registrar_read_cases.v1",
+  "parent_plan": "plans/eudi/relying-party-requirement-tests.json",
+  "source": {
+    "repository": "eudi-doc-standards-and-technical-specifications",
+    "commit": "cfc383e44294d65cfa6cccbbff6c927f0df91f9a",
+    "version": "1.6.1"
+  },
+  "execution_evidence": false,
+  "certification_claim": false,
+  "source_clauses": {
+    "service_fields": {
+      "path": "docs/technical-specifications/ts5-common-formats-and-api-for-rp-registration-information.md",
+      "start_line": 135,
+      "end_line": 154,
+      "sha256": "9ff32d99f848585b753c2eb1176969c1f76bcb9b39a6109c8c48e944dad3f3c2"
+    },
+    "list_search": {
+      "path": "docs/technical-specifications/ts5-common-formats-and-api-for-rp-registration-information.md",
+      "start_line": 350,
+      "end_line": 354,
+      "sha256": "184fe45d2fe015ed81ed55da605524d368690cc6b200dfb5cc7dd415a019592d"
+    },
+    "party_lookup": {
+      "path": "docs/technical-specifications/ts5-common-formats-and-api-for-rp-registration-information.md",
+      "start_line": 356,
+      "end_line": 360,
+      "sha256": "079724c5a014a346793927d7f6965e28480506be35aff1a682fd30ac0d5911ed"
+    },
+    "intended_use_check": {
+      "path": "docs/technical-specifications/ts5-common-formats-and-api-for-rp-registration-information.md",
+      "start_line": 362,
+      "end_line": 366,
+      "sha256": "2ba05955eda6860114a12cd851776e94ab3f5646ff3ddeb2a8d6090712041d45"
+    },
+    "service_lookup": {
+      "path": "docs/technical-specifications/ts5-common-formats-and-api-for-rp-registration-information.md",
+      "start_line": 368,
+      "end_line": 372,
+      "sha256": "5de7316c4bb29a87e533b39b89474e2322ce38f57e457b1009608a7e38816db7"
+    },
+    "signed_intended_use_result": {
+      "path": "docs/technical-specifications/api/ts5-openapi31-registrar-api.yml",
+      "start_line": 457,
+      "end_line": 479,
+      "sha256": "c6a9b85ab801fe3b1b05bfd34faa3ba33215a2bb681f9d2dce965b6439fe94fe"
+    },
+    "registrar_lifecycle_schema": {
+      "path": "docs/technical-specifications/api/ts5-openapi31-registrar-api.yml",
+      "start_line": 277,
+      "end_line": 385,
+      "sha256": "a3e9578e710f59e901ce297824d17c983289a3209c25160dee2148ced2a3c79d"
+    },
+    "common_lifecycle_schema": {
+      "path": "docs/technical-specifications/api/ts5-json-common-rp-data-model.json",
+      "start_line": 434,
+      "end_line": 539,
+      "sha256": "17dc8ea32a7d1d73a785a4a55e0c1ee7913a890405536dbaa0b45fff3fb9280e"
+    }
+  },
+  "service_contract": {
+    "required": [
+      "serviceIdentifier",
+      "status",
+      "createdAt"
+    ],
+    "optional": [
+      "suspendedAt",
+      "revokedAt"
+    ],
+    "status_values": [
+      "active",
+      "suspended",
+      "revoked"
+    ],
+    "date_format": "YYYY-MM-DD"
+  },
+  "cases": [
+    {
+      "case_id": "service_lifecycle_valid",
+      "endpoint": "service_lookup",
+      "scenario": "known_service",
+      "outcome": "signed_service",
+      "source_clauses": [
+        "service_fields",
+        "service_lookup"
+      ]
+    },
+    {
+      "case_id": "service_missing_service_identifier",
+      "endpoint": "service_lookup",
+      "scenario": "missing_service_identifier",
+      "outcome": "invalid_service_fields",
+      "source_clauses": [
+        "service_fields",
+        "service_lookup"
+      ]
+    },
+    {
+      "case_id": "service_missing_status",
+      "endpoint": "service_lookup",
+      "scenario": "missing_status",
+      "outcome": "invalid_service_fields",
+      "source_clauses": [
+        "service_fields",
+        "service_lookup"
+      ]
+    },
+    {
+      "case_id": "service_missing_created_at",
+      "endpoint": "service_lookup",
+      "scenario": "missing_created_at",
+      "outcome": "invalid_service_fields",
+      "source_clauses": [
+        "service_fields",
+        "service_lookup"
+      ]
+    },
+    {
+      "case_id": "service_invalid_status",
+      "endpoint": "service_lookup",
+      "scenario": "invalid_status",
+      "outcome": "invalid_service_fields",
+      "source_clauses": [
+        "service_fields",
+        "service_lookup"
+      ]
+    },
+    {
+      "case_id": "service_invalid_lifecycle_date",
+      "endpoint": "service_lookup",
+      "scenario": "invalid_lifecycle_date",
+      "outcome": "invalid_service_fields",
+      "source_clauses": [
+        "service_fields",
+        "service_lookup"
+      ]
+    },
+    {
+      "case_id": "service_timestamp_in_lifecycle_date",
+      "endpoint": "service_lookup",
+      "scenario": "timestamp_in_lifecycle_date",
+      "outcome": "invalid_service_fields",
+      "source_clauses": [
+        "service_fields",
+        "service_lookup"
+      ]
+    },
+    {
+      "case_id": "party_missing",
+      "endpoint": "party_lookup",
+      "scenario": "unknown_party",
+      "outcome": "http_404",
+      "source_clauses": [
+        "party_lookup"
+      ]
+    },
+    {
+      "case_id": "service_parent_missing",
+      "endpoint": "service_lookup",
+      "scenario": "unknown_party",
+      "outcome": "http_404",
+      "source_clauses": [
+        "service_lookup"
+      ]
+    },
+    {
+      "case_id": "service_missing",
+      "endpoint": "service_lookup",
+      "scenario": "unknown_service",
+      "outcome": "http_404",
+      "source_clauses": [
+        "service_lookup"
+      ]
+    },
+    {
+      "case_id": "search_no_match",
+      "endpoint": "list_search",
+      "scenario": "no_match",
+      "outcome": "signed_empty_list",
+      "source_clauses": [
+        "list_search"
+      ]
+    },
+    {
+      "case_id": "intended_use_active_match",
+      "endpoint": "intended_use_check",
+      "scenario": "active_match",
+      "outcome": "signed_registered_true",
+      "source_clauses": [
+        "intended_use_check",
+        "signed_intended_use_result"
+      ]
+    },
+    {
+      "case_id": "intended_use_no_match",
+      "endpoint": "intended_use_check",
+      "scenario": "no_match",
+      "outcome": "signed_registered_false",
+      "source_clauses": [
+        "intended_use_check",
+        "signed_intended_use_result"
+      ]
+    },
+    {
+      "case_id": "intended_use_revoked_match",
+      "endpoint": "intended_use_check",
+      "scenario": "revoked_match",
+      "outcome": "signed_registered_false",
+      "source_clauses": [
+        "intended_use_check",
+        "signed_intended_use_result"
+      ]
+    },
+    {
+      "case_id": "intended_use_unknown_party",
+      "endpoint": "intended_use_check",
+      "scenario": "unknown_party",
+      "outcome": "http_404",
+      "source_clauses": [
+        "intended_use_check",
+        "signed_intended_use_result"
+      ]
+    }
+  ]
+}
