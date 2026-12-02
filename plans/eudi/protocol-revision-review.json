@@ -19,6 +19,10 @@
         {
           "path": "1.0/openid-4-verifiable-presentations-1_0.md",
           "sha256": "25193ed5f188465d953e3d7525f88d2582d107d1d6e0fb2dca3a8f7bfd78a190"
+        },
+        {
+          "path": "1.1/openid-4-verifiable-presentations-1_1.md",
+          "sha256": "773eafbe0db548a8b50d80b2aee6c3f0b1ebb2b72308111f39e4fa3d6b4672f7"
         }
       ]
     },
@@ -91,6 +95,70 @@
         {
           "path": "Sources/MdocSecurity18013/EudiEtsi1196x2/LoteJwtVerifier.swift",
           "sha256": "b86af5ca1e9f282d3ae5486388108fecd8ec12225871d3ede652d217789369a9"
+        }
+      ]
+    },
+    {
+      "source_id": "openid4vci-issuer-metadata-errata",
+      "checkout": "openid-certification/OpenID4VCI",
+      "commit": "9115217c7af9cc6441e7cc2147016fc333c670d1",
+      "maturity": "editor_draft",
+      "artifacts": [
+        {
+          "path": "1.0/openid-4-verifiable-credential-issuance-1_0.md",
+          "sha256": "ec2cb04cecfb61065dda179db53d02d14fd6ec59d0840ea8bab2ddc7f73daf80"
+        },
+        {
+          "path": "1.1/openid-4-verifiable-credential-issuance-1_1.md",
+          "sha256": "a15a5ca03ae753c0b9b82767f940d31e4b399ae44820390426b203ec0200449e"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-reference-status-cache",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-ios-statium-swift",
+      "commit": "5a935140823b71589a844b3a263577248c1cafd6",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "Sources/Status/StatusListTokenFetcher.swift",
+          "sha256": "5227e0273b410fc4345b885eda9ca7876bba2291a1758d09d72ea17e47cc330d"
+        },
+        {
+          "path": "Sources/Utilities/CWT.swift",
+          "sha256": "ec1da575ae252f28dd0f149843df5c83f69b2af19ed5445934a2f2a4f72fc23f"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-reference-mdoc-protected-header",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-ios-iso18013-data-model",
+      "commit": "de2c32e7174d13f7a030450dc12f73864b4ddf4b",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "Sources/MdocDataModel18013/IssuerAuth/IssuerAuth.swift",
+          "sha256": "0e0bf2b50d6664390c68001c2ad6eee6b31176b1b3798c344644ee42b50fc338"
+        },
+        {
+          "path": "Tests/MdocDataModel18013Tests/IssuerAuthProtectedHeaderTests.swift",
+          "sha256": "aac483cacd8ccbd412e1d2de09348bd3974ef162702ccbb6de05aea6189fc837"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-av-longfellow-issuer-order",
+      "checkout": "eu-digital-identity-wallet/av-lib-ios-longfellow-zkp",
+      "commit": "bfc63e83032170e917d59ed2d1d551a9345b97d8",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "Sources/LongfellowZkp/LongfellowZkSystem.swift",
+          "sha256": "47bacbad2d87ced062bc60242edb413da9557b52e738d8ddff8a43c994bf1317"
+        },
+        {
+          "path": "Tests/LongfellowZkpTests/LongfellowZkpTests.swift",
+          "sha256": "98d153d1e03ece8e2d8d6e0e390697cc2e140fc46291794ada7e631cb843299e"
         }
       ]
     }
@@ -183,6 +251,54 @@
       "expected": "Reject a correctly signed list when its signing certificate is supplied but lacks a configured trust path or exact signer authorization for list signing.",
       "owner": "reallyme/eudi",
       "verification": "regression_case"
+    },
+    {
+      "case_id": "mdl_age_rule_editor_errata_scope",
+      "source_id": "openid4vp-mdl-age",
+      "scope": "draft_interoperability",
+      "expected": "The same alternate-element rule appears in the 1.0 errata set 1 editor manuscript and the 1.1 editor manuscript. Keep exact matching for the pinned published 1.0 profile.",
+      "owner": "reallyme/openid4vp",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "issuer_metadata_discovery_trims_terminating_slashes_in_errata",
+      "source_id": "openid4vci-issuer-metadata-errata",
+      "scope": "draft_interoperability",
+      "expected": "When evaluating this editor errata, remove terminating slashes from the issuer path before adding the well-known metadata path. The published Final discovery routing remains the certification baseline.",
+      "owner": "reallyme/openid4vci",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "issuer_metadata_errata_preserves_exact_issuer_binding",
+      "source_id": "openid4vci-issuer-metadata-errata",
+      "scope": "draft_interoperability",
+      "expected": "Apply slash removal only when deriving the discovery URL. Compare the issuer identifier in metadata and Credential Offers exactly with the original identifier.",
+      "owner": "reallyme/openid4vci",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "status_list_cache_policy_distinguishes_fetch_time_and_issue_time",
+      "source_id": "eudi-reference-status-cache",
+      "scope": "reference_interoperability",
+      "expected": "The reference implementation adopts fetch-based caching. Preserve the supported stricter iat-plus-ttl update policy and enforce signed expiration and the local age ceiling independently.",
+      "owner": "reallyme/ssi",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "mdoc_issuer_auth_keeps_signed_protected_header_bytes",
+      "source_id": "eudi-reference-mdoc-protected-header",
+      "scope": "reference_interoperability",
+      "expected": "Preserve the received COSE protected header bytes when persisting or forwarding issuer authentication. Semantically equivalent re-encoding can change the signature input.",
+      "owner": "reallyme/ssi",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "age_longfellow_keeps_issuer_signed_attribute_order",
+      "source_id": "eudi-av-longfellow-issuer-order",
+      "scope": "reference_interoperability",
+      "expected": "The Age Verification Longfellow integration preserves the received namespace and data element order when building the proof inputs. Exercise this case if the candidate profile is deployed.",
+      "owner": "reallyme/zk",
+      "verification": "deployment_case"
     }
   ]
 }

@@ -33,9 +33,11 @@ review of its prerequisites and expected result before it can be linked to
 execution evidence. The released assessment baseline is `v0.0.10`.
 
 The [protocol revision review](../../plans/eudi/protocol-revision-review.json)
-records the mDL age-selection draft, the issuance draft and ARF changes, the
-untagged Age Verification profile, and the EUDI reference trust cases. Verify
-the source digests with `python3 scripts/verify_eudi_review_plans.py revisions
+records the OpenID editor errata, the server-to-server issuance draft, the ARF
+changes, and the untagged Age Verification profile. It also records the EUDI
+reference behavior for signed mdoc bytes, Longfellow proof inputs, and status
+trust and caching. Verify the source digests with
+`python3 scripts/verify_eudi_review_plans.py revisions
 --source-repository PATH`. Pass the directory containing the
 `openid-certification` and `eu-digital-identity-wallet` checkouts as `PATH`.
 

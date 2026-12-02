@@ -87,6 +87,7 @@ FCAF_CASE_COUNTS = {VP_SPEC: 29, SD_JWT_SPEC: 52}
 REVIEW_CHECKOUTS = {
     "openid4vp-mdl-age": ("openid-certification/OpenID4VP", "editor_draft"),
     "openid4vci-server-to-server": ("openid-certification/OpenID4VCI", "editor_draft"),
+    "openid4vci-issuer-metadata-errata": ("openid-certification/OpenID4VCI", "editor_draft"),
     "eudi-arf-issuance-correction": (
         "eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework",
         "post_release_source",
@@ -101,6 +102,18 @@ REVIEW_CHECKOUTS = {
     ),
     "eudi-reference-list-signer": (
         "eu-digital-identity-wallet/eudi-lib-ios-iso18013-security",
+        "reference_implementation",
+    ),
+    "eudi-reference-status-cache": (
+        "eu-digital-identity-wallet/eudi-lib-ios-statium-swift",
+        "reference_implementation",
+    ),
+    "eudi-reference-mdoc-protected-header": (
+        "eu-digital-identity-wallet/eudi-lib-ios-iso18013-data-model",
+        "reference_implementation",
+    ),
+    "eudi-av-longfellow-issuer-order": (
+        "eu-digital-identity-wallet/av-lib-ios-longfellow-zkp",
         "reference_implementation",
     ),
 }
