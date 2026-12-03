@@ -416,6 +416,15 @@ class EudiWalletConformanceTests(unittest.TestCase):
         with self.assertRaises(RESULT.runner.EudiWalletRunnerError):
             RESULT.verify_result(changed)
 
+    def test_result_accepts_shared_ci_but_keeps_fuzz_independent(self) -> None:
+        result = valid_result()
+        evidence = result["package_evidence"]
+        evidence["rust_ci_run_id"] = evidence["protobuf_ci_run_id"]
+        RESULT.verify_result(result)
+        evidence["fuzz_run_id"] = evidence["protobuf_ci_run_id"]
+        with self.assertRaises(RESULT.runner.EudiWalletRunnerError):
+            RESULT.verify_result(result)
+
     def test_result_rejects_incomplete_package_evidence(self) -> None:
         changed = valid_result()
         changed["package_evidence"]["evidence_count"] = 6

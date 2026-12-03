@@ -378,6 +378,16 @@ class WalletPackageBundleTests(unittest.TestCase):
                 )
             self.assertFalse(output.exists())
 
+    def test_bundle_accepts_shared_protobuf_and_rust_ci_run(self) -> None:
+        cargo_lock = b"version = 4\n"
+        attestation, files = material(cargo_lock)
+        manifest = json.loads(files["crates-preflight.json"])
+        manifest["prerequisites"]["rust_ci"] = manifest["prerequisites"]["protobuf_ci"]
+        files["crates-preflight.json"] = json.dumps(manifest).encode("utf-8")
+        with tempfile.TemporaryDirectory() as directory:
+            evidence = self.verify(Path(directory), attestation, files, cargo_lock)
+        self.assertEqual(evidence.protobuf_ci_run_id, evidence.rust_ci_run_id)
+
     def test_reused_prerequisite_run_id_is_rejected(self) -> None:
         cargo_lock = b"version = 4\n"
         attestation, files = material(cargo_lock)
