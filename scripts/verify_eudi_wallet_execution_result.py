@@ -242,15 +242,12 @@ def verify_package_evidence(
         or value["protobuf_ci_run_id"] < 1
         or type(value["rust_ci_run_id"]) is not int
         or value["rust_ci_run_id"] < 1
-        or len(
-            {
-                value["preflight_run_id"],
-                value["fuzz_run_id"],
-                value["protobuf_ci_run_id"],
-                value["rust_ci_run_id"],
-            }
+        or not runner.wallet_package_bundle.valid_prerequisite_run_ids(
+            value["preflight_run_id"],
+            value["fuzz_run_id"],
+            value["protobuf_ci_run_id"],
+            value["rust_ci_run_id"],
         )
-        != 4
         or type(value["crate_count"]) is not int
         or not 1 <= value["crate_count"] <= 128
         or not isinstance(value["crates"], list)

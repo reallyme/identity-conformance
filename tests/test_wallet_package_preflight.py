@@ -156,7 +156,70 @@ def valid_prerequisite_jobs() -> dict[str, dict[str, object]]:
     return pages
 
 
+def shared_ci_inputs():
+    result = valid_result()
+    result["package_evidence"]["rust_ci_run_id"] = PREREQUISITE_RUN_IDS["protobuf_ci"]
+    runs = valid_prerequisite_runs()
+    runs["protobuf_ci"]["path"] = ".github/workflows/ci.yml"
+    runs["rust_ci"] = runs["protobuf_ci"].copy()
+    jobs = valid_prerequisite_jobs()
+    shared_jobs = [
+        {
+            "id": job_id,
+            "run_id": PREREQUISITE_RUN_IDS["protobuf_ci"],
+            "run_attempt": 1,
+            "head_sha": COMMIT,
+            "name": job_name,
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [
+                {"name": step, "number": number, "status": "completed", "conclusion": "success"}
+                for number, step in enumerate(required_steps, start=1)
+            ],
+        }
+        for job_id, (job_name, required_steps) in enumerate(VERIFIER.SHARED_CI_JOBS.items(), 200)
+    ]
+    jobs["protobuf_ci"] = {"total_count": len(shared_jobs), "jobs": shared_jobs}
+    jobs["rust_ci"] = copy.deepcopy(jobs["protobuf_ci"])
+    return result, runs, jobs
+
+
 class WalletReleasePreflightTests(unittest.TestCase):
+    def test_accepts_shared_ci_with_both_lanes(self) -> None:
+        result, runs, jobs = shared_ci_inputs()
+        evidence = VERIFIER.verify(result, valid_run(), valid_jobs(), runs, jobs, COMMIT)
+        self.assertEqual(evidence.protobuf_ci_run_id, PREREQUISITE_RUN_IDS["protobuf_ci"])
+        self.assertEqual(evidence.rust_ci_run_id, evidence.protobuf_ci_run_id)
+
+    def test_rejects_missing_shared_ci_lane_or_receipt(self) -> None:
+        for name in (
+            "Required CI", "proto / schema and native guarded generation",
+            "code / Inspect and test normalized crate archives", "code / Record verified source",
+        ):
+            with self.subTest(name=name):
+                result, runs, jobs = shared_ci_inputs()
+                jobs["protobuf_ci"]["jobs"] = [
+                    job for job in jobs["protobuf_ci"]["jobs"] if job["name"] != name
+                ]
+                jobs["protobuf_ci"]["total_count"] = len(jobs["protobuf_ci"]["jobs"])
+                jobs["rust_ci"] = copy.deepcopy(jobs["protobuf_ci"])
+                self.assert_reason(result, valid_run(), valid_jobs(),
+                    VERIFIER.WalletPreflightErrorReason.PREREQUISITE_MISMATCH,
+                    prerequisite_runs=runs, prerequisite_jobs=jobs)
+
+    def test_rejects_inconsistent_snapshots_or_wrong_shared_workflow(self) -> None:
+        result, runs, jobs = shared_ci_inputs()
+        jobs["rust_ci"]["jobs"][0]["id"] += 1
+        self.assert_reason(result, valid_run(), valid_jobs(),
+            VERIFIER.WalletPreflightErrorReason.PREREQUISITE_MISMATCH,
+            prerequisite_runs=runs, prerequisite_jobs=jobs)
+        result, runs, jobs = shared_ci_inputs()
+        for run in (runs["protobuf_ci"], runs["rust_ci"]):
+            run["path"] = ".github/workflows/rust-ci.yml"
+        self.assert_reason(result, valid_run(), valid_jobs(),
+            VERIFIER.WalletPreflightErrorReason.PREREQUISITE_MISMATCH,
+            prerequisite_runs=runs, prerequisite_jobs=jobs)
+
     def assert_reason(
         self,
         result: dict[str, object],

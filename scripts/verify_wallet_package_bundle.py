@@ -95,6 +95,15 @@ class VerifiedWalletPackageBundle:
     cargo_lock_sha256: str
 
 
+def valid_prerequisite_run_ids(
+    preflight: int, fuzz: int, protobuf_ci: int, rust_ci: int
+) -> bool:
+    # The shared CI dispatcher can run both lanes in one workflow. Neither
+    # lane can substitute for the manual fuzz campaign or the package preflight.
+    ci = {protobuf_ci, rust_ci}
+    return preflight != fuzz and preflight not in ci and fuzz not in ci
+
+
 def exact_object(
     value: object, keys: set[str], reason: WalletPackageBundleErrorReason
 ) -> dict[str, object]:
@@ -684,12 +693,12 @@ def verify_bundle(
                 raise WalletPackageBundleError(
                     WalletPackageBundleErrorReason.INVALID_MANIFEST
                 )
-            prerequisite_run_ids = (
+            if not valid_prerequisite_run_ids(
+                run_id,
                 prerequisites["fuzz"],
                 prerequisites["protobuf_ci"],
                 prerequisites["rust_ci"],
-            )
-            if len({run_id, *prerequisite_run_ids}) != 4:
+            ):
                 raise WalletPackageBundleError(
                     WalletPackageBundleErrorReason.INVALID_MANIFEST
                 )
