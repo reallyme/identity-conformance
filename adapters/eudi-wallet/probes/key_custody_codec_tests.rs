@@ -5,6 +5,7 @@
 //! Independent key-custody and bounded-codec regression probe.
 
 use buffa::{EnumValue, MessageField};
+use crypto_pb::__buffa::oneof::crypto_algorithm_identifier::Algorithm;
 use openid4vci_proto::generated::proto::reallyme::openid4vci::v1 as openid4vci_pb;
 use reallyme_crypto_proto::generated::proto::reallyme::crypto::v1 as crypto_pb;
 use reallyme_ssi_proto::generated::proto::identity::credential::v1 as credential_pb;
@@ -45,26 +46,46 @@ enum ProbeError {
     ArithmeticOverflow,
 }
 
+// The probe tests the same synthetic values against both the older generated
+// fields and the guarded protobuf fields used by newer Wallet releases.
+fn fixture_bytes<T: From<Vec<u8>>>(bytes: &[u8]) -> T {
+    bytes.to_vec().into()
+}
+
+fn fixture_text<T: From<String>>(value: &str) -> T {
+    value.to_owned().into()
+}
+
+#[allow(
+    clippy::needless_update,
+    reason = "Older supported protobuf generators expose an unknown-field buffer"
+)]
 fn signing_algorithm() -> crypto_pb::CryptoAlgorithmIdentifier {
     crypto_pb::CryptoAlgorithmIdentifier {
-        algorithm: Some(
-            crypto_pb::crypto_algorithm_identifier::Algorithm::Signature(EnumValue::from(
-                crypto_pb::SignatureAlgorithm::SIGNATURE_ALGORITHM_ECDSA_P256_SHA256,
-            )),
-        ),
+        algorithm: Some(Algorithm::Signature(EnumValue::from(
+            crypto_pb::SignatureAlgorithm::SIGNATURE_ALGORITHM_ECDSA_P256_SHA256,
+        ))),
         ..Default::default()
     }
 }
 
+#[allow(
+    clippy::needless_update,
+    reason = "Older supported protobuf generators expose an unknown-field buffer"
+)]
 fn wrapping_algorithm() -> crypto_pb::CryptoAlgorithmIdentifier {
     crypto_pb::CryptoAlgorithmIdentifier {
-        algorithm: Some(crypto_pb::crypto_algorithm_identifier::Algorithm::KeyWrap(
-            EnumValue::from(crypto_pb::KeyWrapAlgorithm::KEY_WRAP_ALGORITHM_AES_256_KW),
-        )),
+        algorithm: Some(Algorithm::KeyWrap(EnumValue::from(
+            crypto_pb::KeyWrapAlgorithm::KEY_WRAP_ALGORITHM_AES_256_KW,
+        ))),
         ..Default::default()
     }
 }
 
+#[allow(
+    clippy::needless_update,
+    reason = "Older supported protobuf generators expose an unknown-field buffer"
+)]
 fn timestamp() -> MessageField<pb::UnixTimestamp, buffa::Inline<pb::UnixTimestamp>> {
     MessageField::some(pb::UnixTimestamp {
         seconds: 1_800_000_000,
@@ -72,17 +93,21 @@ fn timestamp() -> MessageField<pb::UnixTimestamp, buffa::Inline<pb::UnixTimestam
     })
 }
 
+#[allow(
+    clippy::needless_update,
+    reason = "Older supported protobuf generators expose an unknown-field buffer"
+)]
 fn verification_method(public_key: &[u8]) -> did_pb::VerificationMethod {
     let mut jwk = crypto_pb::JsonWebKey::default();
     jwk.algorithm = MessageField::some(signing_algorithm());
-    jwk.public_key = public_key.to_vec();
-    jwk.canonical_jcs = br#"{"crv":"P-256","kty":"EC"}"#.to_vec();
+    jwk.public_key = fixture_bytes(public_key);
+    jwk.canonical_jcs = fixture_bytes(br#"{"crv":"P-256","kty":"EC"}"#);
     did_pb::VerificationMethod {
-        id: "did:example:framework#key-1".to_owned(),
+        id: fixture_text("did:example:framework#key-1"),
         r#type: EnumValue::from(
             did_pb::VerificationMethodType::VERIFICATION_METHOD_TYPE_JSON_WEB_KEY,
         ),
-        controller: "did:example:framework".to_owned(),
+        controller: fixture_text("did:example:framework"),
         algorithm: MessageField::some(signing_algorithm()),
         public_key: Some(did_pb::verification_method::PublicKey::PublicKeyJwk(
             Box::new(jwk),
@@ -91,12 +116,16 @@ fn verification_method(public_key: &[u8]) -> did_pb::VerificationMethod {
     }
 }
 
+#[allow(
+    clippy::needless_update,
+    reason = "Older supported protobuf generators expose an unknown-field buffer"
+)]
 fn subject_key(public_key: &[u8]) -> credential_pb::PublicKeyRef {
     credential_pb::PublicKeyRef {
         reference: MessageField::some(credential_pb::KeyReference {
             kind: Some(
                 credential_pb::__buffa::oneof::key_reference::Kind::DidVerificationMethod(
-                    "did:example:framework#key-1".to_owned(),
+                    fixture_text("did:example:framework#key-1"),
                 ),
             ),
             ..Default::default()
@@ -109,7 +138,7 @@ fn subject_key(public_key: &[u8]) -> credential_pb::PublicKeyRef {
                         serialization: EnumValue::from(
                             credential_pb::RawPublicKeySerialization::RAW_PUBLIC_KEY_SERIALIZATION_SEC1_COMPRESSED,
                         ),
-                        bytes: public_key.to_vec(),
+                        bytes: fixture_bytes(public_key),
                         ..Default::default()
                     }),
                 ),
@@ -129,8 +158,8 @@ fn subject_key(public_key: &[u8]) -> credential_pb::PublicKeyRef {
 #[allow(clippy::field_reassign_with_default)]
 fn portable_record() -> pb::PortableKeyStorageRecord {
     let mut record = pb::PortableKeyStorageRecord::default();
-    record.record_id = "portable-key-1".to_owned();
-    record.did_record_id = "did-record-1".to_owned();
+    record.record_id = fixture_text("portable-key-1");
+    record.did_record_id = fixture_text("did-record-1");
     record.verification_method =
         MessageField::some(verification_method(&P256_GENERATOR_COMPRESSED));
     record.credential_subject_key = MessageField::some(subject_key(&P256_GENERATOR_COMPRESSED));
@@ -140,10 +169,10 @@ fn portable_record() -> pb::PortableKeyStorageRecord {
         EnumValue::from(pb::WalletKeyExportability::WALLET_KEY_EXPORTABILITY_PORTABLE);
     record.protection =
         EnumValue::from(pb::WalletKeyProtection::WALLET_KEY_PROTECTION_WRAPPED_IDENTITY_KEY_SET);
-    record.credential_formats = vec![EnumValue::from(
+    record.credential_formats.push(EnumValue::from(
         openid4vci_pb::CredentialFormat::CREDENTIAL_FORMAT_DC_SD_JWT,
-    )];
-    record.wrapped_identity_key_set = vec![0xa5; 24];
+    ));
+    record.wrapped_identity_key_set = fixture_bytes(&[0xa5; 24]);
     record.created_at = timestamp();
     record.wrapping_algorithm = MessageField::some(wrapping_algorithm());
     record
@@ -156,8 +185,8 @@ fn platform_record() -> pb::HardwareKeyBindingRecord {
         EnumValue::from(crypto_pb::PlatformKeyProvider::PLATFORM_KEY_PROVIDER_APPLE_KEYCHAIN);
     handle.purpose = EnumValue::from(crypto_pb::PlatformKeyPurpose::PLATFORM_KEY_PURPOSE_SIGNING);
     handle.algorithm = MessageField::some(signing_algorithm());
-    handle.opaque_handle = vec![0xb5; 32];
-    handle.public_key = P256_GENERATOR_UNCOMPRESSED.to_vec();
+    handle.opaque_handle = fixture_bytes(&[0xb5; 32]);
+    handle.public_key = fixture_bytes(&P256_GENERATOR_UNCOMPRESSED);
     handle.actual_security_level = EnumValue::from(
         crypto_pb::PlatformKeySecurityLevel::PLATFORM_KEY_SECURITY_LEVEL_SECURE_ENCLAVE,
     );
@@ -166,8 +195,8 @@ fn platform_record() -> pb::HardwareKeyBindingRecord {
     );
 
     let mut record = pb::HardwareKeyBindingRecord::default();
-    record.record_id = "hardware-key-1".to_owned();
-    record.did_record_id = "did-record-1".to_owned();
+    record.record_id = fixture_text("hardware-key-1");
+    record.did_record_id = fixture_text("did-record-1");
     record.verification_method =
         MessageField::some(verification_method(&P256_GENERATOR_COMPRESSED));
     record.credential_subject_key = MessageField::some(subject_key(&P256_GENERATOR_COMPRESSED));
@@ -177,9 +206,9 @@ fn platform_record() -> pb::HardwareKeyBindingRecord {
         EnumValue::from(pb::WalletKeyExportability::WALLET_KEY_EXPORTABILITY_NON_EXPORTABLE);
     record.protection =
         EnumValue::from(pb::WalletKeyProtection::WALLET_KEY_PROTECTION_PLATFORM_HARDWARE_BOUND);
-    record.credential_formats = vec![EnumValue::from(
+    record.credential_formats.push(EnumValue::from(
         openid4vci_pb::CredentialFormat::CREDENTIAL_FORMAT_DC_SD_JWT,
-    )];
+    ));
     record.binding =
         Some(pb::hardware_key_binding_record::Binding::PlatformPrivateKey(Box::new(handle)));
     record.created_at = timestamp();
@@ -224,7 +253,7 @@ fn hardware_material_is_non_exportable_and_key_bound() -> ProtoResult<()> {
     if let Some(pb::hardware_key_binding_record::Binding::PlatformPrivateKey(handle)) =
         substituted.binding.as_mut()
     {
-        handle.public_key = P256_DOUBLE_GENERATOR_COMPRESSED.to_vec();
+        handle.public_key = fixture_bytes(&P256_DOUBLE_GENERATOR_COMPRESSED);
     }
     assert!(validate_hardware_key_binding_record(&substituted).is_err());
 
@@ -257,7 +286,7 @@ fn malformed_or_ambiguous_key_records_fail_closed() {
     if let Some(pb::hardware_key_binding_record::Binding::PlatformPrivateKey(handle)) =
         malformed_point.binding.as_mut()
     {
-        handle.public_key = vec![0x03; 33];
+        handle.public_key = fixture_bytes(&[0x03; 33]);
     }
     assert!(validate_hardware_key_binding_record(&malformed_point).is_err());
 }
