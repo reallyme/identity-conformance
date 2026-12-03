@@ -81,6 +81,37 @@ class FcafDraftCoverageTests(unittest.TestCase):
             verifier.verify_fcaf_plan(self.plan, self.baseline, None)
         self.assertIs(error.exception.reason, verifier.ReviewPlanErrorReason.INVALID_PLAN)
 
+    def test_submitted_version_cannot_inherit_the_initial_draft_version(self) -> None:
+        self.plan["submitted_update"]["reference_versions"]["SD-JWT VC"] = "draft-16"
+        with self.assertRaises(verifier.ReviewPlanError) as error:
+            verifier.verify_fcaf_plan(self.plan, self.baseline, None)
+        self.assertIs(error.exception.reason, verifier.ReviewPlanErrorReason.INVALID_PLAN)
+
+    def test_disclosure_digest_move_cannot_use_the_intermediate_identifier(self) -> None:
+        aliases = self.plan["submitted_update"]["case_changes"]["renamed"]
+        aliases["WS_RP_SM_SessionEncryption__013"] = "WS_RP_SM_SessionEncryption_013"
+        with self.assertRaises(verifier.ReviewPlanError) as error:
+            verifier.verify_fcaf_plan(self.plan, self.baseline, None)
+        self.assertIs(error.exception.reason, verifier.ReviewPlanErrorReason.INVALID_COVERAGE_MAPPING)
+
+    def test_new_cases_require_related_coverage(self) -> None:
+        self.plan["submitted_update"]["related_cases"][0]["case_ids"].pop()
+        with self.assertRaises(verifier.ReviewPlanError) as error:
+            verifier.verify_fcaf_plan(self.plan, self.baseline, None)
+        self.assertIs(error.exception.reason, verifier.ReviewPlanErrorReason.INVALID_COVERAGE_MAPPING)
+
+    def test_baseline_link_must_resolve_to_the_exact_case(self) -> None:
+        case_id = "WS_RP_SM_IssuerIntegrity_002"
+        role = "relying_party"
+        path = "SecurityMechanisms/IssuerIntegrity/WS_RP_SM_IssuerIntegrity_002.md"
+        cases = {case_id: (f"{verifier.FCAF_CASE_ROOT}{role}/{path}", "a" * 40)}
+        with patch.dict(verifier.FCAF_BASELINE_COUNTS, {role: 1}):
+            verifier.verify_fcaf_baseline(role, f"- [{case_id}]({path})\n", cases)
+            stale_path = "SecurityMechanisms/SessionEncryption/WS_RP_SM_SessionEncryption_013.md"
+            with self.assertRaises(verifier.ReviewPlanError) as error:
+                verifier.verify_fcaf_baseline(role, f"- [{case_id}]({stale_path})\n", cases)
+        self.assertIs(error.exception.reason, verifier.ReviewPlanErrorReason.SOURCE_MISMATCH)
+
     def test_same_case_count_cannot_hide_a_substituted_id(self) -> None:
         source_cases = {case for group in self.plan["groups"] for case in group["case_ids"]}
         self.plan["groups"][0]["case_ids"][-1] = "WS_RP_IA_MainInteraction_999"

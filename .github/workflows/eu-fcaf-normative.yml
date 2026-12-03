@@ -35,9 +35,16 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment
-          ref: 814b722db321233aa7094c235a9dd97fa3ded0ba
+          ref: b977f28579e6033bd0da165265a21fc2cb8ccb5c
           fetch-depth: 0
           path: eudi-fcaf-submitted
+          persist-credentials: false
+      - name: Checkout pinned FCAF site linter
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment
+          ref: 5b803e6c6bd8e326a3d3eb3650f8b454b30f3846
+          path: eudi-fcaf-site
           persist-credentials: false
       - name: Install latest Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -47,6 +54,7 @@ jobs:
         working-directory: identity-conformance
         run: |
           python3 scripts/verify_eu_normative_ledgers.py --authority fcaf --source-repository ../eudi-fcaf
-          python3 scripts/verify_eudi_review_plans.py fcaf --source-repository ../eudi-fcaf-submitted
+          python3 scripts/verify_eudi_review_plans.py fcaf \
+            --source-repository ../eudi-fcaf-submitted --site-repository ../eudi-fcaf-site
           version="$(tr -d '\n' < VERSION)"
           printf '## EU FCAF · Identity Conformance v%s\n' "${version}" >> "${GITHUB_STEP_SUMMARY}"

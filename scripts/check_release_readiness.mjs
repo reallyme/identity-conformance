@@ -75,7 +75,7 @@ const nodeWorkflows = [
   releaseCandidateWorkflow,
   workflow,
 ];
-const sharedRevision = "18a6d91d99837e80f92e41fe04effb0b043d754e";
+const sharedRevision = "6586332b039ac6ca9723bc09bfc3003359132a6f";
 const gitleaksVersion = "8.30.1";
 const gitleaksArchiveSha256 = "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb";
 const frameworkVersion = readFileSync("VERSION", "utf8").trim();
@@ -123,7 +123,7 @@ for (const path of callerSelectedContractPaths) {
 
 assertReallyMeReleasePackagePolicy({
   scriptPath: "scripts/check_release_readiness.mjs",
-  version: "0.7.0",
+  version: "0.9.13",
 });
 assertWorkflowActionsPinned();
 assertNodeWorkflowJobsPinNode({ nodeVersion: "26" });
@@ -165,9 +165,12 @@ for (const path of loadTrackedFiles()) {
     path.startsWith("plans/") &&
     path !== "plans/conformance-catalog.json" &&
     !/^plans\/oidf\/(?:execution\/)?[A-Za-z0-9_.-]+\.json$/u.test(path) &&
+    path !== "plans/eudi/fcaf-draft-coverage.json" &&
     path !== "plans/eudi/identity-sdk.json" &&
+    path !== "plans/eudi/protocol-revision-review.json" &&
     path !== "plans/eudi/relying-party-control-plane.json" &&
     path !== "plans/eudi/relying-party-requirement-tests.json" &&
+    path !== "plans/eudi/ts5-registrar-read-cases.json" &&
     path !== "plans/eudi/wallet.json" &&
     path !== "plans/eudi/upstream-coverage.json" &&
     path !== "plans/eudi/upstream-assets.json" &&
