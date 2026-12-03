@@ -9,6 +9,7 @@
 /upstream/oidf/openid-conformance-suite/
 /upstream/eudi/checkouts/
 /iso/
+/.release-readiness/
 .DS_Store
 __pycache__/
 *.py[cod]
