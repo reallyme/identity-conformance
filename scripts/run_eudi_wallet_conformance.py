@@ -170,6 +170,9 @@ class EudiWalletRunnerErrorReason(Enum):
     INVALID_DEPLOYMENT = "invalid_deployment"
     INVALID_ARTIFACT = "invalid_artifact"
     INVALID_ATTESTATION = "invalid_attestation"
+    CARGO_TEST_BUILD_FAILED = "cargo_test_build_failed"
+    CARGO_TEST_INVENTORY_INVALID = "cargo_test_inventory_invalid"
+    CARGO_TEST_RESULTS_INVALID = "cargo_test_results_invalid"
     RESULT_PATH_EXISTS = "result_path_exists"
     RESULT_WRITE_FAILED = "result_write_failed"
 
@@ -190,6 +193,15 @@ class Check:
 class CommandOutput:
     returncode: int
     content: bytes
+
+
+@dataclass(frozen=True)
+class TestInventory:
+    tests: list[str]
+    suite_sizes: dict[str, int]
+
+
+TestCounts = tuple[int, int, int, int, int]
 
 
 @dataclass(frozen=True)
@@ -579,7 +591,7 @@ def decode_command_output(output: bytes) -> str:
 def test_target_identities(source: Path) -> tuple[dict[Path, str], dict[str, str]]:
     build = capture_command_output(source, TEST_BUILD_COMMAND)
     if build is None or build.returncode != 0:
-        raise EudiWalletRunnerError(EudiWalletRunnerErrorReason.INVALID_DEPLOYMENT)
+        raise EudiWalletRunnerError(EudiWalletRunnerErrorReason.CARGO_TEST_BUILD_FAILED)
     executable_identities: dict[Path, str] = {}
     doctest_identities: dict[str, str] = {}
     source_root = source.resolve(strict=True)
@@ -642,40 +654,50 @@ def test_target_identities(source: Path) -> tuple[dict[Path, str], dict[str, str
     return executable_identities, doctest_identities
 
 
+def cargo_suite_identity(
+    source: Path,
+    line: str,
+    executable_identities: dict[Path, str],
+    doctest_identities: dict[str, str],
+    reason: EudiWalletRunnerErrorReason,
+) -> str | None:
+    running_target = RUNNING_TEST_TARGET.fullmatch(line)
+    if running_target is not None:
+        raw_path = Path(running_target.group("executable"))
+        try:
+            executable_path = (source / raw_path).resolve(strict=True)
+        except OSError as error:
+            raise EudiWalletRunnerError(reason) from error
+        identity = executable_identities.get(executable_path)
+    else:
+        running_doc = RUNNING_DOC_TEST.fullmatch(line)
+        if running_doc is None:
+            return None
+        identity = doctest_identities.get(running_doc.group("target"))
+    if identity is None:
+        raise EudiWalletRunnerError(reason)
+    return identity
+
+
 def discovered_tests(
     source: Path,
     output: bytes,
     executable_identities: dict[Path, str],
     doctest_identities: dict[str, str],
-) -> list[str]:
-    text = decode_command_output(output)
+) -> TestInventory:
+    reason = EudiWalletRunnerErrorReason.CARGO_TEST_INVENTORY_INVALID
     tests: list[str] = []
+    suite_sizes: dict[str, int] = {}
     current_target: str | None = None
-    for line in text.splitlines():
-        running_target = RUNNING_TEST_TARGET.fullmatch(line)
-        if running_target is not None:
-            raw_path = Path(running_target.group("executable"))
-            try:
-                executable_path = (
-                    raw_path if raw_path.is_absolute() else source / raw_path
-                ).resolve(strict=True)
-            except OSError as error:
-                raise EudiWalletRunnerError(
-                    EudiWalletRunnerErrorReason.INVALID_DEPLOYMENT
-                ) from error
-            current_target = executable_identities.get(executable_path)
-            if current_target is None:
-                raise EudiWalletRunnerError(
-                    EudiWalletRunnerErrorReason.INVALID_DEPLOYMENT
-                )
-            continue
-        running_doc = RUNNING_DOC_TEST.fullmatch(line)
-        if running_doc is not None:
-            current_target = doctest_identities.get(running_doc.group("target"))
-            if current_target is None:
-                raise EudiWalletRunnerError(
-                    EudiWalletRunnerErrorReason.INVALID_DEPLOYMENT
-                )
+    for line in decode_command_output(output).splitlines():
+        identity = cargo_suite_identity(
+            source, line, executable_identities, doctest_identities, reason
+        )
+        if identity is not None:
+            if identity in suite_sizes:
+                raise EudiWalletRunnerError(reason)
+            suite_sizes[identity] = 0
+            current_target = identity
             continue
         if not line.endswith(": test"):
             continue
@@ -686,35 +708,81 @@ def discovered_tests(
             or len(name) > 1_024
             or any(character.isspace() for character in name)
         ):
-            raise EudiWalletRunnerError(
-                EudiWalletRunnerErrorReason.INVALID_DEPLOYMENT
-            )
+            raise EudiWalletRunnerError(reason)
         tests.append(f"{current_target}|{name}")
-    if not 1 <= len(tests) <= MAX_DISCOVERED_TESTS:
-        raise EudiWalletRunnerError(EudiWalletRunnerErrorReason.INVALID_DEPLOYMENT)
-    return tests
+        suite_sizes[current_target] += 1
+    if not 1 <= len(tests) <= MAX_DISCOVERED_TESTS or len(tests) != len(set(tests)):
+        raise EudiWalletRunnerError(reason)
+    return TestInventory(tests, suite_sizes)
 
 
-def test_execution_counts(output: bytes) -> tuple[int, int, int, int, int]:
-    passed = 0
-    failed = 0
-    ignored = 0
-    measured = 0
-    filtered = 0
-    summaries = 0
+def summary_counts(summary: re.Match[str]) -> TestCounts:
+    return (
+        int(summary.group("passed")),
+        int(summary.group("failed")),
+        int(summary.group("ignored")),
+        int(summary.group("measured")),
+        int(summary.group("filtered")),
+    )
+
+
+def test_execution_counts(
+    source: Path,
+    execution: CommandOutput,
+    inventory: TestInventory,
+    executable_identities: dict[Path, str],
+    doctest_identities: dict[str, str],
+) -> TestCounts:
+    reason = EudiWalletRunnerErrorReason.CARGO_TEST_RESULTS_INVALID
+    summaries: dict[str, TestCounts | None] = {}
+    current_target: str | None = None
+    for line in decode_command_output(execution.content).splitlines():
+        identity = cargo_suite_identity(
+            source, line, executable_identities, doctest_identities, reason
+        )
+        if identity is not None:
+            if identity not in inventory.suite_sizes or identity in summaries:
+                raise EudiWalletRunnerError(reason)
+            current_target = identity
+            summaries[identity] = None
+            continue
+        summary = TEST_SUMMARY.match(line)
+        if current_target is not None and summary is not None:
+            # A crash-recovery test can spawn another libtest process. Cargo
+            # launches suites in order and the parent prints its summary after
+            # the nested process, so only the last summary belongs to this suite.
+            summaries[current_target] = summary_counts(summary)
+    if execution.returncode == 0 and summaries.keys() != inventory.suite_sizes.keys():
+        raise EudiWalletRunnerError(reason)
+    passed = failed = ignored = measured = filtered = 0
+    for identity, counts in summaries.items():
+        if counts is None:
+            if execution.returncode == 0:
+                raise EudiWalletRunnerError(reason)
+            continue
+        succeeded, rejected, skipped, benchmarked, excluded = counts
+        if execution.returncode == 0 and (
+            succeeded + rejected + skipped + benchmarked + excluded
+            != inventory.suite_sizes[identity]
+        ):
+            raise EudiWalletRunnerError(reason)
+        passed += succeeded
+        failed += rejected
+        ignored += skipped
+        measured += benchmarked
+        filtered += excluded
+    return passed, failed, ignored, measured, filtered
+
+
+def probe_execution_counts(output: bytes) -> TestCounts:
+    last_summary: re.Match[str] | None = None
     for line in decode_command_output(output).splitlines():
         summary = TEST_SUMMARY.match(line)
-        if summary is None:
-            continue
-        summaries += 1
-        passed += int(summary.group("passed"))
-        failed += int(summary.group("failed"))
-        ignored += int(summary.group("ignored"))
-        measured += int(summary.group("measured"))
-        filtered += int(summary.group("filtered"))
-    if summaries == 0:
-        raise EudiWalletRunnerError(EudiWalletRunnerErrorReason.INVALID_DEPLOYMENT)
-    return passed, failed, ignored, measured, filtered
+        if summary is not None:
+            last_summary = summary
+    if last_summary is None:
+        raise EudiWalletRunnerError(EudiWalletRunnerErrorReason.CARGO_TEST_RESULTS_INVALID)
+    return summary_counts(last_summary)
 
 
 def declared_test_functions(source: Path) -> list[str]:
@@ -913,18 +981,15 @@ def execute_wallet_tests(source: Path) -> TestExecution:
     raw_inventory = capture_command_output(
         source, TEST_LIST_COMMAND, combine_stderr=True
     )
-    inventory = (
-        discovered_tests(
-            source,
-            raw_inventory.content,
-            executable_identities,
-            doctest_identities,
+    if raw_inventory is None or raw_inventory.returncode != 0:
+        raise EudiWalletRunnerError(
+            EudiWalletRunnerErrorReason.CARGO_TEST_INVENTORY_INVALID
         )
-        if raw_inventory is not None and raw_inventory.returncode == 0
-        else []
+    inventory = discovered_tests(
+        source, raw_inventory.content, executable_identities, doctest_identities
     )
     suffix_counts: dict[str, int] = {}
-    for test in inventory:
+    for test in inventory.tests:
         test_name = test.rsplit("|", maxsplit=1)[-1]
         suffix = test_name.rsplit("::", maxsplit=1)[-1]
         suffix_counts[suffix] = suffix_counts.get(suffix, 0) + 1
@@ -935,8 +1000,8 @@ def execute_wallet_tests(source: Path) -> TestExecution:
     measured_count = 0
     filtered_count = 0
     execution_returncode: int | None = None
-    if inventory and declared_cases_present:
-        execution = capture_command_output(source, TEST_RUN_COMMAND)
+    if declared_cases_present:
+        execution = capture_command_output(source, TEST_RUN_COMMAND, combine_stderr=True)
         if execution is not None:
             execution_returncode = execution.returncode
             (
@@ -945,12 +1010,14 @@ def execute_wallet_tests(source: Path) -> TestExecution:
                 ignored_count,
                 measured_count,
                 filtered_count,
-            ) = test_execution_counts(execution.content)
+            ) = test_execution_counts(
+                source, execution, inventory, executable_identities, doctest_identities
+            )
     executed_count = passed_count + failed_count + ignored_count + measured_count
     tests_passed = (
         execution_returncode == 0
-        and passed_count == len(inventory)
-        and executed_count == len(inventory)
+        and passed_count == len(inventory.tests)
+        and executed_count == len(inventory.tests)
         and failed_count == 0
         and ignored_count == 0
         and measured_count == 0
@@ -958,8 +1025,8 @@ def execute_wallet_tests(source: Path) -> TestExecution:
     )
     return TestExecution(
         command_id=TEST_COMMAND_ID,
-        discovered_test_count=len(inventory),
-        test_inventory_sha256=digest_text_entries(inventory),
+        discovered_test_count=len(inventory.tests),
+        test_inventory_sha256=digest_text_entries(inventory.tests),
         executed_test_count=executed_count,
         passed_test_count=passed_count,
         failed_test_count=failed_count,
@@ -1039,7 +1106,7 @@ def execute_framework_probe(
             raise EudiWalletRunnerError(
                 EudiWalletRunnerErrorReason.INVALID_DEPLOYMENT
             )
-        passed, failed, ignored, measured, filtered = test_execution_counts(
+        passed, failed, ignored, measured, filtered = probe_execution_counts(
             execution.content
         )
         executed = passed + failed + ignored + measured
