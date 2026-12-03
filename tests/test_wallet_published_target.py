@@ -144,6 +144,39 @@ class WalletPublishedTargetTests(unittest.TestCase):
         self.assertEqual(len(evidence["registry_packages"]), 2)
         self.assertEqual(len(evidence["release_assets"]), 4)
 
+    def test_persisted_publication_evidence_keeps_both_inventory_digests(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            result, release, registry, assets = self.fixture(root)
+            evidence = VERIFIER.build_publication_evidence(
+                result, release, assets, registry
+            )
+            output = root / "wallet-publication-evidence.json"
+            VERIFIER.write_output(output, evidence)
+            persisted = json.loads(output.read_text(encoding="utf-8"))
+
+        target = result["target"]
+        expected_crates = result["package_evidence"]["crates"]
+        VERIFIER.validate_publication_evidence(persisted, target, expected_crates)
+
+        for field, reason in (
+            (
+                "release_asset_inventory_sha256",
+                VERIFIER.PublishedTargetErrorReason.ASSET_MISMATCH,
+            ),
+            (
+                "registry_package_inventory_sha256",
+                VERIFIER.PublishedTargetErrorReason.REGISTRY_MISMATCH,
+            ),
+        ):
+            with self.subTest(field=field):
+                tampered = {**persisted, field: "0" * 64}
+                with self.assertRaises(VERIFIER.PublishedTargetError) as caught:
+                    VERIFIER.validate_publication_evidence(
+                        tampered, target, expected_crates
+                    )
+                self.assertIs(caught.exception.reason, reason)
+
     def test_registry_checksum_substitution_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             result, release, registry, assets = self.fixture(Path(temporary_directory))

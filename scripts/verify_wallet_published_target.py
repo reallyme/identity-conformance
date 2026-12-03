@@ -83,9 +83,11 @@ def file_identity(path: Path) -> tuple[int, str]:
 
 
 def canonical_inventory_digest(value: list[dict[str, object]]) -> str:
-    payload = (json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode(
-        "utf-8"
-    )
+    # Use a stable member order so the digest survives evidence serialization.
+    payload = (
+        json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        + "\n"
+    ).encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
 
 
