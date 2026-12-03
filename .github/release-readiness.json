@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "lanes": {
+    "policy": {
+      "workflow": "public-policy.yml"
+    }
+  },
+  "otherReleases": [
+    {
+      "workflow": "release-candidate.yml",
+      "reason": "Builds and validates the immutable framework manifest and release assets."
+    },
+    {
+      "workflow": "release-promotion.yml",
+      "reason": "Publishes the verified framework manifest as a GitHub release."
+    },
+    {
+      "workflow": "release-readiness.yml",
+      "reason": "Runs the existing required framework tests and release-readiness checks."
+    }
+  ]
+}
