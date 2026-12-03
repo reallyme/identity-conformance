@@ -1,0 +1,304 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited\nSPDX-License-Identifier: MIT OR Apache-2.0",
+  "schema": "reallyme.identity.eudi_protocol_revision_review.v1",
+  "released_baselines": {
+    "openid4vp": "1.0-final",
+    "openid4vci": "1.0-final",
+    "arf": "v3.0.0",
+    "age_verification": "v1.0.6"
+  },
+  "certification_claim": false,
+  "execution_evidence": false,
+  "sources": [
+    {
+      "source_id": "openid4vp-mdl-age",
+      "checkout": "openid-certification/OpenID4VP",
+      "commit": "66f5ff93130128d1662cc60fcd79185ffe0a2d30",
+      "maturity": "editor_draft",
+      "artifacts": [
+        {
+          "path": "1.0/openid-4-verifiable-presentations-1_0.md",
+          "sha256": "25193ed5f188465d953e3d7525f88d2582d107d1d6e0fb2dca3a8f7bfd78a190"
+        },
+        {
+          "path": "1.1/openid-4-verifiable-presentations-1_1.md",
+          "sha256": "773eafbe0db548a8b50d80b2aee6c3f0b1ebb2b72308111f39e4fa3d6b4672f7"
+        }
+      ]
+    },
+    {
+      "source_id": "openid4vci-server-to-server",
+      "checkout": "openid-certification/OpenID4VCI",
+      "commit": "41c8c66352e218cbfb80debe42a192a8076b6547",
+      "maturity": "editor_draft",
+      "artifacts": [
+        {
+          "path": "s2s/openid-4-verifiable-credential-issuance-server-2-server.md",
+          "sha256": "542fe9c301e45a02130a4b89c44b7868118ec146037e9963b986572cec8c25df"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-arf-issuance-correction",
+      "checkout": "eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework",
+      "commit": "6373eee10b6e80225c7ce706a5ff1775fb799b22",
+      "maturity": "post_release_source",
+      "artifacts": [
+        {
+          "path": "docs/annexes/annex-2/annex-2.02-high-level-requirements-by-topic.md",
+          "sha256": "9c54048375ddf11ff8b943233508352ed5382abd095768fe221cf13ad51441ce"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-age-verification-1.1.0",
+      "checkout": "eu-digital-identity-wallet/av-doc-technical-specification",
+      "commit": "8b9728752bd8d8eede6077ade4be8900949de2d9",
+      "maturity": "untagged_profile",
+      "artifacts": [
+        {
+          "path": "docs/annexes/annex-A/annex-A-av-profile.md",
+          "sha256": "54808f94484cb75e7b495b508f0c17568e41b7ca7c3657799c7b432a770538a9"
+        },
+        {
+          "path": "docs/annexes/annex-B/annex-B-zkp.md",
+          "sha256": "a436a5cb9e7051ff9bb43bea9b759d19095f6460f1098d10cbe8b1064d918b57"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-reference-status-purpose",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-ios-iso18013-security",
+      "commit": "43e2937efc2f53e4c5697b2d227d4c3c1b59a8ff",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "3ccbe4e7fc436fd7af4ceb1e522acf4d1f4dad52169a2c7d357ffd9a061f49a3"
+        },
+        {
+          "path": "Sources/MdocSecurity18013/EudiEtsi1196x2/EtsiContextType.swift",
+          "sha256": "7afba2328af893dfc7495d2a840c25a30a07a276a9b2bdd0e3bb4d36a1ebd709"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-reference-list-signer",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-ios-iso18013-security",
+      "commit": "94677e9a0e73dd792daae647639e4f43c827c7dd",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "23a40084cabc24a19011da026bd7b49050766803b88299ebf0fd8ab70f122a17"
+        },
+        {
+          "path": "Sources/MdocSecurity18013/EudiEtsi1196x2/LoteJwtVerifier.swift",
+          "sha256": "b86af5ca1e9f282d3ae5486388108fecd8ec12225871d3ede652d217789369a9"
+        }
+      ]
+    },
+    {
+      "source_id": "openid4vci-issuer-metadata-errata",
+      "checkout": "openid-certification/OpenID4VCI",
+      "commit": "9115217c7af9cc6441e7cc2147016fc333c670d1",
+      "maturity": "editor_draft",
+      "artifacts": [
+        {
+          "path": "1.0/openid-4-verifiable-credential-issuance-1_0.md",
+          "sha256": "ec2cb04cecfb61065dda179db53d02d14fd6ec59d0840ea8bab2ddc7f73daf80"
+        },
+        {
+          "path": "1.1/openid-4-verifiable-credential-issuance-1_1.md",
+          "sha256": "a15a5ca03ae753c0b9b82767f940d31e4b399ae44820390426b203ec0200449e"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-reference-status-cache",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-ios-statium-swift",
+      "commit": "5a935140823b71589a844b3a263577248c1cafd6",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "Sources/Status/StatusListTokenFetcher.swift",
+          "sha256": "5227e0273b410fc4345b885eda9ca7876bba2291a1758d09d72ea17e47cc330d"
+        },
+        {
+          "path": "Sources/Utilities/CWT.swift",
+          "sha256": "ec1da575ae252f28dd0f149843df5c83f69b2af19ed5445934a2f2a4f72fc23f"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-reference-mdoc-protected-header",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-ios-iso18013-data-model",
+      "commit": "de2c32e7174d13f7a030450dc12f73864b4ddf4b",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "Sources/MdocDataModel18013/IssuerAuth/IssuerAuth.swift",
+          "sha256": "0e0bf2b50d6664390c68001c2ad6eee6b31176b1b3798c344644ee42b50fc338"
+        },
+        {
+          "path": "Tests/MdocDataModel18013Tests/IssuerAuthProtectedHeaderTests.swift",
+          "sha256": "aac483cacd8ccbd412e1d2de09348bd3974ef162702ccbb6de05aea6189fc837"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-av-longfellow-issuer-order",
+      "checkout": "eu-digital-identity-wallet/av-lib-ios-longfellow-zkp",
+      "commit": "bfc63e83032170e917d59ed2d1d551a9345b97d8",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "Sources/LongfellowZkp/LongfellowZkSystem.swift",
+          "sha256": "47bacbad2d87ced062bc60242edb413da9557b52e738d8ddff8a43c994bf1317"
+        },
+        {
+          "path": "Tests/LongfellowZkpTests/LongfellowZkpTests.swift",
+          "sha256": "98d153d1e03ece8e2d8d6e0e390697cc2e140fc46291794ada7e631cb843299e"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "mdl_exact_element_precedes_substitution",
+      "source_id": "openid4vp-mdl-age",
+      "scope": "draft_interoperability",
+      "expected": "An exact signed element controls the match even if its value fails a DCQL filter.",
+      "owner": "reallyme/openid4vp",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "mdl_substitution_preserves_signed_identifier",
+      "source_id": "openid4vp-mdl-age",
+      "scope": "draft_interoperability",
+      "expected": "When a requested ISO mDL age element is absent, select the eligible signed element in the mDL namespace. Return the actual signed element identifier and disclose only the authorized selection.",
+      "owner": "reallyme/openid4vp",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "mdl_substitution_evaluates_selected_value",
+      "source_id": "openid4vp-mdl-age",
+      "scope": "draft_interoperability",
+      "expected": "Apply the DCQL values constraint to the selected signed Boolean and evaluate the selection in claims and claim_sets.",
+      "owner": "reallyme/openid4vp",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "mdl_substitution_requires_agreed_profile",
+      "source_id": "openid4vp-mdl-age",
+      "scope": "final_profile_isolation",
+      "expected": "The final OpenID4VP verifier uses the direct-lookup path. Alternate element selection requires explicit draft profile configuration.",
+      "owner": "reallyme/openid4vp",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "mdl_substitution_rejects_wrong_scope",
+      "source_id": "openid4vp-mdl-age",
+      "scope": "draft_interoperability",
+      "expected": "An age element in another document type or namespace cannot satisfy the ISO mDL request.",
+      "owner": "reallyme/openid4vp",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "s2s_identifier_model",
+      "source_id": "openid4vci-server-to-server",
+      "scope": "draft_source_review",
+      "expected": "Track wallet_id for a Wallet Client Instance, credential_id and credential_ids for credentials, and provisioned_credentials for the Provision Credential response.",
+      "owner": "reallyme/openid4vci",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "arf_issu_33b_registered_compatible_schemes",
+      "source_id": "eudi-arf-issuance-correction",
+      "scope": "post_release_source_review",
+      "expected": "Wallet support covers attestations conforming to schemes registered in the Commission catalogue when their format and issuance protocol are supported under the applicable implementing acts.",
+      "owner": "reallyme/wallet",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "av_preferred_dc_api_zk",
+      "source_id": "eudi-age-verification-1.1.0",
+      "scope": "untagged_profile_interoperability",
+      "expected": "Use profile-qualified Longfellow proofs over the Digital Credentials API where the user device supports ZK and the transport is available. Verify the accepted circuit binding and issuer, attribute, holder, and validity requirements.",
+      "owner": "reallyme/zk",
+      "verification": "deployment_case"
+    },
+    {
+      "case_id": "av_plain_mdoc_fallback",
+      "source_id": "eudi-age-verification-1.1.0",
+      "scope": "untagged_profile_interoperability",
+      "expected": "Support plain ISO mdoc on the permitted fallback path where the device lacks ZK capability or OpenID4VP transport is used. Accept valid fallback presentations without treating the absence of a proof as evidence of invalidity.",
+      "owner": "reallyme/wallet",
+      "verification": "deployment_case"
+    },
+    {
+      "case_id": "eudi_status_signing_separate_from_issuance",
+      "source_id": "eudi-reference-status-purpose",
+      "scope": "reference_interoperability",
+      "expected": "Bind status signing to the policy for the credential or registration certificate being checked. Reject a signer authorized only for issuance or for a different status purpose.",
+      "owner": "reallyme/eudi",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "eudi_lote_requires_configured_signer_anchor",
+      "source_id": "eudi-reference-list-signer",
+      "scope": "reference_interoperability",
+      "expected": "Reject a correctly signed list when its signing certificate is supplied but lacks a configured trust path or exact signer authorization for list signing.",
+      "owner": "reallyme/eudi",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "mdl_age_rule_editor_errata_scope",
+      "source_id": "openid4vp-mdl-age",
+      "scope": "draft_interoperability",
+      "expected": "The same alternate-element rule appears in the 1.0 errata set 1 editor manuscript and the 1.1 editor manuscript. Keep exact matching for the pinned published 1.0 profile.",
+      "owner": "reallyme/openid4vp",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "issuer_metadata_discovery_trims_terminating_slashes_in_errata",
+      "source_id": "openid4vci-issuer-metadata-errata",
+      "scope": "draft_interoperability",
+      "expected": "When evaluating this editor errata, remove terminating slashes from the issuer path before adding the well-known metadata path. The published Final discovery routing remains the certification baseline.",
+      "owner": "reallyme/openid4vci",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "issuer_metadata_errata_preserves_exact_issuer_binding",
+      "source_id": "openid4vci-issuer-metadata-errata",
+      "scope": "draft_interoperability",
+      "expected": "Apply slash removal only when deriving the discovery URL. Compare the issuer identifier in metadata and Credential Offers exactly with the original identifier.",
+      "owner": "reallyme/openid4vci",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "status_list_cache_policy_distinguishes_fetch_time_and_issue_time",
+      "source_id": "eudi-reference-status-cache",
+      "scope": "reference_interoperability",
+      "expected": "The reference implementation adopts fetch-based caching. Preserve the supported stricter iat-plus-ttl update policy and enforce signed expiration and the local age ceiling independently.",
+      "owner": "reallyme/ssi",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "mdoc_issuer_auth_keeps_signed_protected_header_bytes",
+      "source_id": "eudi-reference-mdoc-protected-header",
+      "scope": "reference_interoperability",
+      "expected": "Preserve the received COSE protected header bytes when persisting or forwarding issuer authentication. Semantically equivalent re-encoding can change the signature input.",
+      "owner": "reallyme/ssi",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "age_longfellow_keeps_issuer_signed_attribute_order",
+      "source_id": "eudi-av-longfellow-issuer-order",
+      "scope": "reference_interoperability",
+      "expected": "The Age Verification Longfellow integration preserves the received namespace and data element order when building the proof inputs. Exercise this case if the candidate profile is deployed.",
+      "owner": "reallyme/zk",
+      "verification": "deployment_case"
+    }
+  ]
+}

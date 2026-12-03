@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "documents": [
+    {
+      "path": "docs/CONFORMANCE_MODEL.md",
+      "kind": "architecture",
+      "purpose": "Define framework ownership, evidence classes, and conformance decision rules."
+    },
+    {
+      "path": "docs/OIDF_CERTIFICATION.md",
+      "kind": "guide",
+      "purpose": "Explain the deployment, execution, and evidence requirements for OIDF certification."
+    },
+    {
+      "path": "docs/OIDF_SUBMISSION_CHECKLIST.md",
+      "kind": "guide",
+      "purpose": "List the pre-submission checks for the OIDF certification evidence package."
+    },
+    {
+      "path": "docs/RUNNING_CONFORMANCE.md",
+      "kind": "guide",
+      "purpose": "Show product teams which conformance workflows to run and which inputs to provide."
+    },
+    {
+      "path": "docs/STANDARDS_BASELINE.md",
+      "kind": "reference",
+      "purpose": "Identify the pinned specifications, upstream suites, and validation scope for each framework release."
+    },
+    {
+      "path": "docs/WALLET_ASSURANCE.md",
+      "kind": "reference",
+      "purpose": "Specify the evidence needed to support each assurance claim for a Wallet release."
+    },
+    {
+      "path": "references/etsi-ts-119-472-series.md",
+      "kind": "reference",
+      "purpose": "Map ETSI trust application profile clauses to the framework's source and conformance references."
+    },
+    {
+      "path": "references/etsi-ts-119-612-v2.4.1.md",
+      "kind": "reference",
+      "purpose": "Identify the exact ETSI Trusted Lists publication and the clauses used by conformance checks."
+    },
+    {
+      "path": "references/eu-pid-2026-alignment.md",
+      "kind": "reference",
+      "purpose": "Trace PID and Wallet conformance requirements to the applicable consolidated EU implementing acts."
+    },
+    {
+      "path": "upstream/oidf/THIRD_PARTY_NOTICES.md",
+      "kind": "legal",
+      "purpose": "Record the licensing and attribution for snapshots derived from the OIDF conformance suite."
+    }
+  ]
+}

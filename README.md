@@ -286,7 +286,7 @@ Run the shared readiness checks used by CI:
 
 ```sh
 npm exec --yes --allow-remote=root \
-  --package=github:reallyme/release-readiness#18a6d91d99837e80f92e41fe04effb0b043d754e \
+  --package=github:reallyme/release-readiness#6586332b039ac6ca9723bc09bfc3003359132a6f \
   -- reallyme-release-readiness
 ```
 

@@ -12,9 +12,11 @@ in this repository and do not need to be copied into product repositories.
 | `reallyme/zk` | `zk-conformance.yml` | ZK presentation-proof plan |
 | private EUDI repository | `eudi-relying-party-conformance.yml` | EUDI relying-party control-plane plan |
 
-`ssi`, `openid4vci`, and `openid4vp` do not run separate framework workflows.
-Their published releases are selected by the Identity product BOM and tested as
-part of the composed Identity run.
+Identity selects exact `ssi`, `openid4vci`, and `openid4vp` releases in its
+product BOM and calls the pinned framework for the composed run. OpenID4VCI
+and OpenID4VP also run component-level checks in their own repositories.
+These checks supply protocol evidence. A composed OIDF badge requires the
+hosted suite result for the selected deployment and component versions.
 
 The relying-party caller supplies the substantive component repository as a
 separate input. Starting the workflow does not make the caller the component

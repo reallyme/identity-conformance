@@ -122,7 +122,7 @@
     },
     {
       "source_id": "eudi-etsi-1196x2-library", "role": "released_etsi_trust_list_interoperability_library", "coverage_class": "interoperability_target",
-      "repository": "https://github.com/eu-digital-identity-wallet/eudi-lib-kmp-etsi-1196x2", "ref": "v0.5.0-alpha.1", "update_strategy": "latest_release", "commit": "a9b1e7e575fbcaa18caba9eb0057d74f3fb0d679", "license": "Apache-2.0", "certification_claim": false,
+      "repository": "https://github.com/eu-digital-identity-wallet/eudi-lib-kmp-etsi-1196x2", "ref": "v0.5.1-alpha.1", "update_strategy": "latest_release", "commit": "7d43011874a26838c035d168aeb0eecef2cb8574", "license": "Apache-2.0", "certification_claim": false,
       "local_checkout": "upstream/eudi/checkouts/eudi-lib-kmp-etsi-1196x2"
     },
     {

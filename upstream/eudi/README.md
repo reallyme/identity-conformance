@@ -27,6 +27,30 @@ FCAF remains a pre-1.0 assessment baseline. The issuer Wallet tester targets
 OpenID4VCI draft 13 and is kept only for legacy compatibility. The documentation
 portal is monitored for changes but does not determine a result.
 
+The [FCAF submitted draft mapping](../../plans/eudi/fcaf-draft-coverage.json)
+keeps the 81 original case mappings and tracks the December submitted draft
+at `b977f285`. It records 8 added, 3 withdrawn, 156 modified, and 64 renamed
+or moved Wallet cases. The verifier checks the links for both 64-case role
+baselines and the separate site-linter revision. The submitted reference
+catalogue specifies OpenID4VP, OpenID4VCI, and HAIP 1.0 and SD-JWT VC draft-13.
+The site linter warns about missing CIR citations, missing ETSI requirement
+identifiers, and missing articles and paragraphs.
+These records support assessment planning. Execution evidence requires a
+Wallet run with the applicable cases and prerequisites. The released
+assessment baseline is `v0.0.10`.
+
+The trust and status interoperability inventory pins the ETSI TS 119 602
+consultation library at the upstream `v0.5.1-alpha.1` tag.
+
+The [protocol revision review](../../plans/eudi/protocol-revision-review.json)
+records the OpenID editor errata, the server-to-server issuance draft, the ARF
+changes, and the untagged Age Verification profile. It also records the EUDI
+reference behavior for signed mdoc bytes, Longfellow proof inputs, and status
+trust and caching. Verify the source digests with
+`python3 scripts/verify_eudi_review_plans.py revisions
+--source-repository PATH`. Pass the directory containing the
+`openid-certification` and `eu-digital-identity-wallet` checkouts as `PATH`.
+
 ## Pinning and execution
 
 A pin identifies the reviewed source revision.
@@ -50,6 +74,17 @@ Those external suites need real deployment inputs:
 - RQES needs deployed wallet, QTSP, external-SCA, and relying-party services;
   and
 - Age Verification needs a deployed profile and a dedicated adapter.
+
+The Wallet UI inventory uses tag `2026.Q1`. On the testing application's
+`main` branch, the Android BrowserStack workflow at `9d6167e6` stops passing
+the selected environment to Maven and uploads reports from a fixed
+version-specific directory. Bind any imported device results to the exact
+Wallet build, actual environment, and final scenario outcomes. In the separate
+Q4 milestone snapshot at `0596941f`, the edited iOS status feature now lists
+only revocation scenarios. Suspension and reinstatement require separate
+execution evidence. The milestone's manual status tags are review inputs.
+[Android workflow revision](https://github.com/eu-digital-identity-wallet/eudi-doc-testing-application/commit/9d6167e6a46739d44249d53342bafd09217b8e69) ·
+[Q4 iOS test revision](https://github.com/eu-digital-identity-wallet/eudi-doc-testing-application/commit/0596941f266b1b5da86f425bf15a1fc531ac2729)
 
 Until those adapters and environments exist, the coverage plan rejects any
 claim that the external suites ran. The RQES tester's Python requirements are

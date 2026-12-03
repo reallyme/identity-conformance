@@ -3,9 +3,13 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
 /target/
+/results/*
+!/results/.gitignore
+!/results/README.md
 /upstream/oidf/openid-conformance-suite/
 /upstream/eudi/checkouts/
 /iso/
+/.release-readiness/
 .DS_Store
 __pycache__/
 *.py[cod]

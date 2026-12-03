@@ -13,7 +13,7 @@ cd "${repository_root}"
 
 readonly expected_gitleaks_version="8.30.1"
 readonly gitleaks_bin="${GITLEAKS_BIN:-gitleaks}"
-readonly release_readiness_revision="18a6d91d99837e80f92e41fe04effb0b043d754e"
+readonly release_readiness_revision="6586332b039ac6ca9723bc09bfc3003359132a6f"
 
 fail() {
     printf 'Publication readiness: %s\n' "$1" >&2

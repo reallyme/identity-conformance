@@ -39,5 +39,6 @@ jobs:
         working-directory: identity-conformance
         run: |
           python3 scripts/verify_eu_normative_ledgers.py --authority technical_specification --source-repository ../eudi-technical-specifications
+          python3 scripts/verify_eudi_review_plans.py ts5 --source-repository ../eudi-technical-specifications
           version="$(tr -d '\n' < VERSION)"
           printf '## EU technical specifications · Identity Conformance v%s\n' "${version}" >> "${GITHUB_STEP_SUMMARY}"

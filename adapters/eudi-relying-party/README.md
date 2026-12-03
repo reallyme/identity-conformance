@@ -43,6 +43,13 @@ Deployed and live modes also require the service endpoints and bearer tokens
 defined by the workflow. Live TS5 mode needs its protected configuration and
 opaque relying-party identifier.
 
+The [TS5 v1.6.1 registrar read cases](../../plans/eudi/ts5-registrar-read-cases.json)
+record the expected service lifecycle fields, signed intended-use decisions,
+and HTTP 404 responses for missing records. The plan uses the pinned prose for
+service field cardinality and calendar dates because the published schemas
+omit those requirements. CI verifies the plan against upstream. Deployment
+evidence requires a registrar run with the specified synthetic records.
+
 The caller may also supply an exact `taxonomy_commit`. When present, the
 workflow checks out that caller-selected Taxonomy revision, binds each test to
 its requirement inventory, and asks Taxonomy to audit a metadata-only receipt.

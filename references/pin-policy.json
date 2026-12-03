@@ -6,10 +6,12 @@
     {
       "id": "release-readiness",
       "repository": "reallyme/release-readiness",
-      "tag": "v0.7.0",
-      "commit": "18a6d91d99837e80f92e41fe04effb0b043d754e",
+      "tag": "v0.9.13",
+      "commit": "6586332b039ac6ca9723bc09bfc3003359132a6f",
       "consumers": [
         ".github/workflows/release-readiness.yml",
+        ".github/workflows/release-candidate.yml",
+        "README.md",
         "scripts/check_publication_readiness.sh",
         "scripts/check_release_readiness.mjs"
       ]

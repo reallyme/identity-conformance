@@ -112,7 +112,7 @@ jobs:
           python-version: "3.15.2"
       - name: Run shared release readiness
         working-directory: identity-conformance
-        run: npm exec --yes --allow-remote=root --package=github:reallyme/release-readiness#18a6d91d99837e80f92e41fe04effb0b043d754e -- reallyme-release-readiness
+        run: npm exec --yes --allow-remote=root --package=github:reallyme/release-readiness#6586332b039ac6ca9723bc09bfc3003359132a6f -- reallyme-release-readiness
       - name: Verify normative ledgers against exact upstream sources
         working-directory: identity-conformance
         run: |
