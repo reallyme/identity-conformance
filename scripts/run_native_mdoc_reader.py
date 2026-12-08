@@ -38,6 +38,7 @@ SOURCES = {
 FIXTURES = (
     "Cargo.lock",
     "fuzz/seeds/device_response/normal-empty",
+    "fuzz/seeds/device_response/signature-document",
     "fuzz/seeds/session_setup/public-raw",
     "vectors/sdk_batch/request-aggregate-positive.binpb",
     "vectors/sdk_batch/response-aggregate-positive.binpb",
