@@ -139,6 +139,13 @@ assertRustSourcePolicy({ roots: ["adapters/eudi-wallet/probes"] });
 // The top-level boundary keeps third-party and ReallyMe ownership unambiguous.
 assertPathsAbsent(["oidf", "reallyme", "OIDF_CERTIFICATION_READINESS.md", "LICENSE"]);
 
+// Native replay plans bind prior observations. They are outside the release
+// contract because their product revisions belong to the recorded runs.
+const nativeReplayPlanPaths = new Set([
+  "plans/native/mdoc-reader-replay.json",
+  "plans/native/wallet-storage-replay.json",
+]);
+
 for (const path of loadTrackedFiles()) {
   if (path.startsWith("upstream/oidf/openid-conformance-suite/")) {
     fail(`third-party OIDF checkout must remain untracked: ${path}`);
@@ -175,6 +182,7 @@ for (const path of loadTrackedFiles()) {
     path !== "plans/eudi/upstream-coverage.json" &&
     path !== "plans/eudi/upstream-assets.json" &&
     !/^plans\/eudi\/normative\/[A-Za-z0-9_.-]+\.json$/u.test(path) &&
+    !nativeReplayPlanPaths.has(path) &&
     path !== "plans/zk/presentation-proofs.json"
   ) {
     fail(`plan is outside a reviewed ReallyMe conformance-plan boundary: ${path}`);
@@ -411,10 +419,10 @@ assertContains(".github/workflows/oidf-normative-ledger.yml", "upstream/oidf/con
 assertContains("plans/eudi/upstream-coverage.json", '"official_ui_suite_executed": false');
 assertContains("plans/eudi/upstream-coverage.json", '"execution_state": "external_runner_required"');
 assertContains("plans/eudi/upstream-assets.json", '"product_execution_claim": false');
-assertContains("plans/eudi/upstream-assets.json", '"feature_file_count": 64');
+assertContains("plans/eudi/upstream-assets.json", '"feature_file_count": 119');
 assertContains("plans/eudi/upstream-assets.json", '"dependency_installation": "prohibited"');
 assertContains(".github/workflows/eu-upstream-assets.yml", "Verify exact upstream asset inventories");
-assertContains(".github/workflows/eu-upstream-assets.yml", "126 feature files, 798 scenarios");
+assertContains(".github/workflows/eu-upstream-assets.yml", "238 feature files, 1,096 scenario definitions");
 assertContains(".github/workflows/eu-upstream-assets.yml", "5 suites, 39 test cases");
 assertContains(".github/workflows/eu-upstream-assets.yml", "runs-on: ubuntu-26.04");
 assertContains("adapters/eudi-wallet/adapter.json", '"adapter_id": "eudi_wallet_engineering"');

@@ -1,0 +1,115 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited\nSPDX-License-Identifier: MIT OR Apache-2.0",
+  "schema": "reallyme.identity.oidf_suite_qualification.v1",
+  "suite_repository": "https://gitlab.com/openid/conformance-suite.git",
+  "baseline": {
+    "ref": "release-v5.3.4",
+    "commit": "23353b36957d6466010de767c812d2c91ed37638"
+  },
+  "candidate": {
+    "ref": "release-v5.3.5",
+    "commit": "246b2c14b8562012b02d0ac462d667fe49e1a937",
+    "tagged_at": "2026-11-24"
+  },
+  "execution_evidence": false,
+  "certification_claim": false,
+  "candidate_inventories": {
+    "certification": {
+      "plan_configuration_count": 16,
+      "module_execution_count": 551,
+      "canonical_sha256": "063260f9573712a08ee84f252bde7c30b636c717e4d669c85ed65174921470d1"
+    },
+    "engineering": {
+      "plan_configuration_count": 26,
+      "module_execution_count": 318,
+      "canonical_sha256": "df388ebc7211130b4871f165fb493d8075b7cbd1d88aad10dda173ec407085b1"
+    }
+  },
+  "candidate_source_bindings": {
+    "module_count": 118,
+    "direct_requirement_trace_count": 65,
+    "direct_requirement_token_count": 163,
+    "canonical_sha256": "2e90b3c5b0dbc3047c48b1af0ba262c5db66e52515bb906a56186c9671722223"
+  },
+  "source_artifacts": [
+    {
+      "path": "src/main/java/net/openid/conformance/vci10issuer/AbstractVCIIssuerTestModule.java",
+      "sha256": "d1e78c6e8715fe422685e476fffa276e810f3eebca6ae61fd0e32b611289ca74"
+    },
+    {
+      "path": "src/main/java/net/openid/conformance/vci10issuer/VCIIssuerTestPlanHaip.java",
+      "sha256": "40b3dd4f60cc91130c07d1c5f20b01c5b18a43ec042ece5dbebbc3dc43f0fe5f"
+    },
+    {
+      "path": "src/main/java/net/openid/conformance/vci10issuer/condition/VCIEnsureCredentialOfferCredentialIssuerMatchesConfiguration.java",
+      "sha256": "1072f2edec62901290e438e0327d3a12fe345d8f3d732a70d609bbc1c30667db"
+    },
+    {
+      "path": "src/main/java/net/openid/conformance/vci10issuer/condition/VCIEnsureCredentialOfferAuthorizationServerOnlyWithMultipleAuthorizationServers.java",
+      "sha256": "b857dfbf6bd2068fbc911559e95094c041b1f9ee8b7f27486873a4a5587b5330"
+    },
+    {
+      "path": "src/main/java/net/openid/conformance/vci10issuer/condition/VCIEnsureCredentialOfferAuthorizationServerIsListedInMetadata.java",
+      "sha256": "70247c0eb2f79fdc341bcc6534a6d3c535235c431ce0d40cd59247988cd2ff46"
+    },
+    {
+      "path": "src/main/java/net/openid/conformance/vci10issuer/condition/VCISelectAuthorizationServerFromCredentialOffer.java",
+      "sha256": "ab6f0152fc9920582363baf528328c7f060b8423a50a04821ac66193babd2524"
+    },
+    {
+      "path": "src/main/java/net/openid/conformance/vci10wallet/AbstractVCIWalletTest.java",
+      "sha256": "7a9014e36c41b260fa6ada820b433de2df74d97ed9c7e898878a9f683b1bf0bf"
+    },
+    {
+      "path": "src/main/java/net/openid/conformance/vp1finalverifier/AbstractVP1FinalVerifierTest.java",
+      "sha256": "4a3448d721bafedf6cf973432624ce509247ef60445aa25a8640b3ab18273daa"
+    },
+    {
+      "path": "src/main/java/net/openid/conformance/condition/as/VP1FinalEnsureMinimumNonceEntropy.java",
+      "sha256": "560102f70910445d8401c2e3b553cd9a09c81c5972bdecb5912e41081b8ca98b"
+    },
+    {
+      "path": "src/main/java/net/openid/conformance/vp1finalverifier/VP1FinalVerifierHappyFlow.java",
+      "sha256": "5e155ea6fcbf765d5fd7be319ff489a3f192207c1e88ef310501fe3b067b3f66"
+    }
+  ],
+  "profile_reviews": [
+    {
+      "role": "issuer",
+      "protocol": "openid4vci",
+      "requirements": [
+        "Credential Offer credential_issuer matches the configured issuer exactly.",
+        "Authorization-server hints name an advertised server and are used only when issuer metadata lists multiple servers.",
+        "When the active grant switches authorization servers, validate endpoint aliases and attestation against the selected server.",
+        "Derive HAIP module applicability again after the suite removes the non-alias token-endpoint mTLS case from the DPoP issuer profile."
+      ]
+    },
+    {
+      "role": "wallet",
+      "protocol": "openid4vci",
+      "requirements": [
+        "The suite emulated issuer returns 404 for federation configuration requests so Wallet trust evaluation can proceed with other configured mechanisms."
+      ]
+    },
+    {
+      "role": "verifier",
+      "protocol": "openid4vp",
+      "requirements": [
+        "The suite emulated issuer returns 404 for federation configuration requests.",
+        "The verifier nonce test uses a 64-bit Shannon estimate threshold. Retain the product's cryptographic nonce policy."
+      ]
+    },
+    {
+      "role": "wallet",
+      "protocol": "openid4vp",
+      "requirements": [
+        "Derive the Wallet result policies for the new suite source and keep prior results bound to their original revision."
+      ]
+    }
+  ],
+  "promotion_requirements": [
+    "Verify both regenerated module inventories against the candidate's VariantService snapshots.",
+    "Verify source bindings and derive the candidate OpenID4VP result policy before interpreting results.",
+    "Run the complete affected issuer, wallet, and verifier profiles with revision-bound local deployments before upgrading the submission pin."
+  ]
+}

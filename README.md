@@ -160,7 +160,7 @@ Framework version: **v0.3.6**
 | [EU technical specifications](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/cfc383e44294d65cfa6cccbbff6c927f0df91f9a/docs/technical-specifications/ts3-wallet-unit-attestation.md) | `main @ cfc383e4` | Wallet Unit Attestation |
 | [EU Functional Conformance Assessment Framework](https://github.com/eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment/blob/944b8f89cc17873c47026a05dfa9d212e89b0ee3/docs/fcaf/suts/wallet_solution/index.md) | `v0.0.10` | Assessment methodology |
 | [OpenID Conformance Suite](https://gitlab.com/openid/conformance-suite/-/tree/23353b36957d6466010de767c812d2c91ed37638) | `release-v5.3.4` | OpenID4VCI / OpenID4VP |
-| [EUDI Wallet testing application](https://github.com/eu-digital-identity-wallet/eudi-doc-testing-application/tree/62c4ba73007ea25440e6ba24a651937bc692629b/src/test/resources/features) | `2026.Q1` | `126` feature files and `798` scenarios |
+| [EUDI Wallet testing application](https://github.com/eu-digital-identity-wallet/eudi-doc-testing-application/tree/31b0ed9f07458cd50c0d92ef59e84091515b5c88/src/test/resources/features) | `2026.Q4` | `238` feature files and `1096` scenarios |
 | [EUDI Interoperability Test Bed](https://github.com/eu-digital-identity-wallet/eudi-itb/tree/b0e222435401242e2a2a62181500bc2403e6e0dd/tests) | `main @ b0e22243` | `5` suites and `39` test cases |
 
 See [Standards baseline](docs/STANDARDS_BASELINE.md) for exact source

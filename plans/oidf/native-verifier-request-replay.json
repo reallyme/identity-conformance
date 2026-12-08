@@ -1,0 +1,101 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited\nSPDX-License-Identifier: MIT OR Apache-2.0",
+  "schema": "reallyme.identity.native_verifier_request_replay.v1",
+  "scope": "In-process Rust SD-JWT VC verifier HTTP handlers with a signed GET Request Object reference and direct_post response.",
+  "identity_revision": "d965f2946c4606f904ab2b27d89b601c796fb0fb",
+  "taxonomy_source_sha256": "4588a7aaec8e10c6478237f38929a1e03d929ca4475ad1e391a895ffd331510f",
+  "rust_version": "1.100.1",
+  "binary_sha256": "d6c940c7a3bd9747065292c7c010aa518eef3b2958a7b11a93d6c397e73b1f68",
+  "observations": [
+    {
+      "requirement_id": "command:identity.presentations.requests.get",
+      "requirement_sha256": "802c1f7014ca51b10f632f81e167f8432120bc34438a6da71000b00438a6cec7",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "path": "crates/openid4vp-product-store/src/sd_jwt_sdk_tests.rs",
+      "symbol": "sdk_requests_and_returns_one_verified_sd_jwt_fact",
+      "selector": "persistent_store::tests::sd_jwt_exchange::sdk::sdk_requests_and_returns_one_verified_sd_jwt_fact",
+      "source_sha256": "276e5ebe04f1864d99fc6f7fac165c561b0561d7d45e11ca82de30eef1c72b7a"
+    },
+    {
+      "requirement_id": "command:identity.presentations.requests.get",
+      "requirement_sha256": "802c1f7014ca51b10f632f81e167f8432120bc34438a6da71000b00438a6cec7",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "path": "crates/openid4vp-product-store/src/sd_jwt_sdk_tests.rs",
+      "symbol": "sdk_expired_request_is_absent_after_reopening_the_store",
+      "selector": "persistent_store::tests::sd_jwt_exchange::sdk::sdk_expired_request_is_absent_after_reopening_the_store",
+      "source_sha256": "276e5ebe04f1864d99fc6f7fac165c561b0561d7d45e11ca82de30eef1c72b7a"
+    },
+    {
+      "requirement_id": "command:identity.presentations.requests.get",
+      "requirement_sha256": "802c1f7014ca51b10f632f81e167f8432120bc34438a6da71000b00438a6cec7",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "path": "crates/openid4vp-product-store/src/sd_jwt_sdk_tests.rs",
+      "symbol": "sdk_retrieves_the_original_signed_request_after_reopening",
+      "selector": "persistent_store::tests::sd_jwt_exchange::sdk::sdk_retrieves_the_original_signed_request_after_reopening",
+      "source_sha256": "276e5ebe04f1864d99fc6f7fac165c561b0561d7d45e11ca82de30eef1c72b7a"
+    },
+    {
+      "requirement_id": "command:identity.presentations.requests.sign",
+      "requirement_sha256": "42b936e4e29af99c198f594a8ee423244fabb260aac910fd7a88182674a71e4c",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "path": "crates/openid4vp-product-store/src/sd_jwt_exchange_tests.rs",
+      "symbol": "launches_signed_request_and_returns_a_verified_sd_jwt_disclosure",
+      "selector": "persistent_store::tests::sd_jwt_exchange::launches_signed_request_and_returns_a_verified_sd_jwt_disclosure",
+      "source_sha256": "b2d81397fd7d567ce1b899a35f5a3979dcb9306a117ca1c1361cd773b71a20fc"
+    },
+    {
+      "requirement_id": "command:identity.presentations.requests.sign",
+      "requirement_sha256": "42b936e4e29af99c198f594a8ee423244fabb260aac910fd7a88182674a71e4c",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "path": "crates/openid4vp-product-store/src/sd_jwt_sdk_tests.rs",
+      "symbol": "sdk_does_not_publish_a_request_without_a_signer",
+      "selector": "persistent_store::tests::sd_jwt_exchange::sdk::sdk_does_not_publish_a_request_without_a_signer",
+      "source_sha256": "276e5ebe04f1864d99fc6f7fac165c561b0561d7d45e11ca82de30eef1c72b7a"
+    },
+    {
+      "requirement_id": "command:identity.presentations.requests.sign",
+      "requirement_sha256": "42b936e4e29af99c198f594a8ee423244fabb260aac910fd7a88182674a71e4c",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "path": "crates/openid4vp-product-store/src/sd_jwt_sdk_tests.rs",
+      "symbol": "sdk_retrieves_the_original_signed_request_after_reopening",
+      "selector": "persistent_store::tests::sd_jwt_exchange::sdk::sdk_retrieves_the_original_signed_request_after_reopening",
+      "source_sha256": "276e5ebe04f1864d99fc6f7fac165c561b0561d7d45e11ca82de30eef1c72b7a"
+    },
+    {
+      "requirement_id": "command:identity.presentations.requests.validate",
+      "requirement_sha256": "d812b900ab91f0983df2ba43fc4d159ec55e101c6440abcb293e0f71ced32503",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "path": "crates/openid4vp-product-store/src/sd_jwt_sdk_tests.rs",
+      "symbol": "sdk_creates_fresh_challenges_bound_to_signed_presentation_requests",
+      "selector": "persistent_store::tests::sd_jwt_exchange::sdk::sdk_creates_fresh_challenges_bound_to_signed_presentation_requests",
+      "source_sha256": "276e5ebe04f1864d99fc6f7fac165c561b0561d7d45e11ca82de30eef1c72b7a"
+    },
+    {
+      "requirement_id": "command:identity.presentations.requests.validate",
+      "requirement_sha256": "d812b900ab91f0983df2ba43fc4d159ec55e101c6440abcb293e0f71ced32503",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "path": "crates/openid4vp-product-store/src/sd_jwt_sdk_tests.rs",
+      "symbol": "sdk_rejects_invalid_fresh_challenge_requests_without_opening_a_session",
+      "selector": "persistent_store::tests::sd_jwt_exchange::sdk::sdk_rejects_invalid_fresh_challenge_requests_without_opening_a_session",
+      "source_sha256": "276e5ebe04f1864d99fc6f7fac165c561b0561d7d45e11ca82de30eef1c72b7a"
+    },
+    {
+      "requirement_id": "command:identity.presentations.requests.validate",
+      "requirement_sha256": "d812b900ab91f0983df2ba43fc4d159ec55e101c6440abcb293e0f71ced32503",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "path": "crates/openid4vp-product-store/src/sd_jwt_sdk_tests.rs",
+      "symbol": "sdk_round_trips_fresh_challenge_to_verified_fact",
+      "selector": "persistent_store::tests::sd_jwt_exchange::sdk::sdk_round_trips_fresh_challenge_to_verified_fact",
+      "source_sha256": "276e5ebe04f1864d99fc6f7fac165c561b0561d7d45e11ca82de30eef1c72b7a"
+    }
+  ]
+}

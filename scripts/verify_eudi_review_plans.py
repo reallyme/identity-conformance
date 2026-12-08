@@ -31,21 +31,33 @@ TS5_REPOSITORY = "eudi-doc-standards-and-technical-specifications"
 FCAF_REPOSITORY = "eudi-doc-functional-conformance-assessment"
 FCAF_PREVIOUS = "9b48f501f7f9870a0c8d9ed81f16671cdf6458dd"
 FCAF_INITIAL = "814b722db321233aa7094c235a9dd97fa3ded0ba"
-FCAF_SUBMITTED = "b977f28579e6033bd0da165265a21fc2cb8ccb5c"
+FCAF_SUBMITTED = "7339dbfa002ddebc41f4d669fb1f6f22d552bd79"
 FCAF_SITE = "5b803e6c6bd8e326a3d3eb3650f8b454b30f3846"
 FCAF_CASE_ROOT = "docs/fcaf/suts/wallet_solution/"
 FCAF_CASE_ID = re.compile(r"WS_(?:AP|RP)_[A-Za-z_]+_[0-9]{3}[a-z]?")
 FCAF_SUBMITTED_CASE_ID = re.compile(r"WS_(?:AP|RP)_[A-Za-z0-9_-]+_[0-9]{3}[a-z]?(?:_UF)?")
 FCAF_ROLES = {"AP": "attestation_provider", "RP": "relying_party"}
 FCAF_CASE_MOVE = ("WS_RP_SM_SessionEncryption__013", "WS_RP_SM_IssuerIntegrity_002")
-FCAF_CHANGE_COUNTS = {"added": 8, "removed": 3, "modified": 156, "renamed": 64}
-FCAF_BASELINE_COUNTS = dict.fromkeys(FCAF_ROLES.values(), 64)
+FCAF_CHANGE_COUNTS = {"added": 10, "removed": 3, "modified": 156, "renamed": 64}
+FCAF_BASELINE_COUNTS = {"attestation_provider": 66, "relying_party": 64}
 FCAF_SUBMITTED_ARTIFACTS = {
     "docs/fcaf/CHANGELOG.md",
     "docs/fcaf/defaults.md",
     "docs/fcaf/references.md",
     f"{FCAF_CASE_ROOT}attestation_provider/Interaction/ProtocolFlow/index.md",
     *(f"{FCAF_CASE_ROOT}{role}/baseline-tests.md" for role in FCAF_ROLES.values()),
+    f"{FCAF_CASE_ROOT}attestation_provider/Interaction/MainInteraction/"
+    "WS_AP_IA_MainInteraction_030c.md",
+    f"{FCAF_CASE_ROOT}attestation_provider/Interaction/MainInteraction/"
+    "WS_AP_IA_MainInteraction_030d.md",
+    f"{FCAF_CASE_ROOT}attestation_provider/SecurityMechanisms/DeviceBinding/"
+    "WS_AP_SM_DeviceBinding_010b.md",
+    f"{FCAF_CASE_ROOT}attestation_provider/SecurityMechanisms/DeviceBinding/"
+    "WS_AP_SM_DeviceBinding_010d.md",
+    f"{FCAF_CASE_ROOT}relying_party/SecurityMechanisms/RpIntegrity/"
+    "WS_RP_SM_RpIntegrity_013b_UF.md",
+    f"{FCAF_CASE_ROOT}relying_party/SecurityMechanisms/RpIntegrity/"
+    "WS_RP_SM_RpIntegrity_013c_UF.md",
 }
 FCAF_REFERENCE_VERSIONS = {
     "OpenID4VP": "1.0", "OpenID4VCI": "1.0", "HAIP": "1.0", "SD-JWT VC": "draft-13",
@@ -105,6 +117,14 @@ FCAF_SPECIFICATIONS = {
 }
 FCAF_CASE_COUNTS = {VP_SPEC: 29, SD_JWT_SPEC: 52}
 REVIEW_CHECKOUTS = {
+    "eudi-ios-mdoc-ble-transport": (
+        "eu-digital-identity-wallet/eudi-lib-ios-iso18013-data-transfer",
+        "reference_implementation",
+    ),
+    "eudi-ios-mdoc-reader-certificate": (
+        "eu-digital-identity-wallet/eudi-lib-ios-iso18013-security",
+        "reference_implementation",
+    ),
     "openid4vp-mdl-age": ("openid-certification/OpenID4VP", "editor_draft"),
     "openid4vci-server-to-server": ("openid-certification/OpenID4VCI", "editor_draft"),
     "openid4vci-issuer-metadata-errata": ("openid-certification/OpenID4VCI", "editor_draft"),
@@ -135,6 +155,78 @@ REVIEW_CHECKOUTS = {
     "eudi-av-longfellow-issuer-order": (
         "eu-digital-identity-wallet/av-lib-ios-longfellow-zkp",
         "reference_implementation",
+    ),
+    "openid4vci-interactive-authorization-error": (
+        "openid-certification/OpenID4VCI",
+        "editor_draft",
+    ),
+    "openid4vp-signed-request-by-value-example": (
+        "openid-certification/OpenID4VP",
+        "editor_draft",
+    ),
+    "eudi-rulebook-non-qualified-category": (
+        "eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog",
+        "post_release_source",
+    ),
+    "eudi-arf-payments-and-wallet-status": (
+        "eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework",
+        "post_release_source",
+    ),
+    "eudi-fcaf-december-reference-cases": (
+        "eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment",
+        "assessment_draft",
+    ),
+    "eudi-android-wallet-core-december": (
+        "eu-digital-identity-wallet/eudi-lib-android-wallet-core",
+        "reference_implementation",
+    ),
+    "eudi-ios-wallet-kit-december": (
+        "eu-digital-identity-wallet/eudi-lib-ios-wallet-kit",
+        "reference_implementation",
+    ),
+    "eudi-swift-vci-response-encryption": (
+        "eu-digital-identity-wallet/eudi-lib-ios-openid4vci-swift",
+        "reference_implementation",
+    ),
+    "eudi-jvm-vp-multisigned-client-prefix": (
+        "eu-digital-identity-wallet/eudi-lib-jvm-openid4vp-kt",
+        "reference_implementation",
+    ),
+    "eudi-jvm-sdjwt-serialization": (
+        "eu-digital-identity-wallet/eudi-lib-jvm-sdjwt-kt",
+        "reference_implementation",
+    ),
+    "eudi-etsi-certificate-name-context": (
+        "eu-digital-identity-wallet/eudi-lib-kmp-etsi-1196x2",
+        "reference_implementation",
+    ),
+    "oidf-suite-development-jws-thumbprint": (
+        "openid-certification/conformance-suite",
+        "unreleased_suite",
+    ),
+    "openid4vci-key-attestation-nonce-errata": (
+        "openid-certification/OpenID4VCI",
+        "editor_draft",
+    ),
+    "openid4vp-siop-informative-editor-proposal": (
+        "openid-certification/OpenID4VP",
+        "editor_draft",
+    ),
+    "openid4vp-selective-disclosure-editor-proposal": (
+        "openid-certification/OpenID4VP",
+        "editor_draft",
+    ),
+    "eudi-arf-natural-person-representation": (
+        "eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework",
+        "discussion_paper",
+    ),
+    "haip-response-encryption-editor-draft": (
+        "openid-certification/oid4vc-haip",
+        "editor_draft",
+    ),
+    "oidf-suite-eu-pki-review": (
+        "openid-certification/conformance-suite",
+        "unreleased_suite",
     ),
 }
 

@@ -1,0 +1,80 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited\nSPDX-License-Identifier: MIT OR Apache-2.0",
+  "schema": "reallyme.identity.native_wallet_browser_request_replay.v1",
+  "scope": "Rust Wallet context for a signed OpenID4VP Digital Credentials API request using a host-supplied origin and explicit certificate trust. The presentation verification is in process.",
+  "identity_revision": "805254419e755d5cb8c889d6e48338c7f6a9e0fd",
+  "taxonomy_source_sha256": "4588a7aaec8e10c6478237f38929a1e03d929ca4475ad1e391a895ffd331510f",
+  "rust_version": "1.100.1",
+  "binary_sha256": "d988cc4fee7a1c57c1812055805e451e76289a6b5a15625e6cfdfb3b8e40b2c3",
+  "embedded_fixtures": [
+    {
+      "path": "conformance/oidf-openid4vp-wallet-host/src/eudi_consent_certificate_material_tests.rs",
+      "sha256": "50abbff0b1968a3ac2ef28f0c75352d83d6dfcdcb5596515ea93eab871862fcb"
+    },
+    {
+      "path": "conformance/oidf-openid4vp-wallet-host/src/consent_presentation_fixture_tests.rs",
+      "sha256": "c3267c476d92c2a8a99ff9ffd2d27cb1a24649d7d5520bec719d6e8cfa390b14"
+    },
+    {
+      "path": "crates/identity/src/wallet/validate_signed_browser_request.rs",
+      "sha256": "b18adf7cb4c090c93cb8c17f6002ead8d642ce8828411fbaa0c2f518ddf85cc4"
+    }
+  ],
+  "observations": [
+    {
+      "requirement_id": "command:identity.presentations.validate_request",
+      "requirement_sha256": "ddc9dda7d155b270f0287b322a7f1481d9e73b86a6a1b72b2121dc0a5d4bcfbd",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "path": "conformance/oidf-openid4vp-wallet-host/src/eudi_consent_composed_tests.rs",
+      "symbol": "signed_request_reaches_real_consent_provider_before_signing_and_submission",
+      "selector": "provide_eudi_consent::composed_tests::signed_request_reaches_real_consent_provider_before_signing_and_submission",
+      "source_sha256": "6d913af56b4b315482d2e7d500788169ac50c3e9c9616ad1afe2908ad9bb733c",
+      "assertion_id": "consent-before-disclosure"
+    },
+    {
+      "requirement_id": "command:identity.presentations.validate_request",
+      "requirement_sha256": "ddc9dda7d155b270f0287b322a7f1481d9e73b86a6a1b72b2121dc0a5d4bcfbd",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "path": "conformance/oidf-openid4vp-wallet-host/src/eudi_consent_signed_fixture_tests.rs",
+      "symbol": "signed_request_requires_the_browser_origin_named_in_the_request",
+      "selector": "provide_eudi_consent::composed_tests::signed::signed_request_requires_the_browser_origin_named_in_the_request",
+      "source_sha256": "f070b19bf47efa6ffc8ccc22aada108a7c33c6d419e3356ee07096b0a41027f9",
+      "assertion_id": "reject-wrong-origin"
+    },
+    {
+      "requirement_id": "command:identity.presentations.validate_request",
+      "requirement_sha256": "ddc9dda7d155b270f0287b322a7f1481d9e73b86a6a1b72b2121dc0a5d4bcfbd",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "path": "conformance/oidf-openid4vp-wallet-host/src/eudi_consent_presentation_tests.rs",
+      "symbol": "approved_selection_is_the_independently_verified_presentation",
+      "selector": "provide_eudi_consent::composed_tests::presentation_invariants::approved_selection_is_the_independently_verified_presentation",
+      "source_sha256": "84a992a546f2393e4eff006385bbd49282068116e0655fbcbabd76a5d1fdc265",
+      "assertion_id": "verified-presentation"
+    },
+    {
+      "requirement_id": "command:identity.presentations.validate_request",
+      "requirement_sha256": "ddc9dda7d155b270f0287b322a7f1481d9e73b86a6a1b72b2121dc0a5d4bcfbd",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "path": "conformance/oidf-openid4vp-wallet-host/src/eudi_consent_signed_fixture_tests.rs",
+      "symbol": "real_consent_request_cannot_use_an_unconfigured_certificate_authority",
+      "selector": "provide_eudi_consent::composed_tests::signed::real_consent_request_cannot_use_an_unconfigured_certificate_authority",
+      "source_sha256": "f070b19bf47efa6ffc8ccc22aada108a7c33c6d419e3356ee07096b0a41027f9",
+      "assertion_id": "reject-unconfigured-root"
+    },
+    {
+      "requirement_id": "command:identity.presentations.validate_request",
+      "requirement_sha256": "ddc9dda7d155b270f0287b322a7f1481d9e73b86a6a1b72b2121dc0a5d4bcfbd",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "path": "conformance/oidf-openid4vp-wallet-host/src/eudi_consent_signed_fixture_tests.rs",
+      "symbol": "trusted_certificate_does_not_authorize_a_forged_request_signature",
+      "selector": "provide_eudi_consent::composed_tests::signed::trusted_certificate_does_not_authorize_a_forged_request_signature",
+      "source_sha256": "f070b19bf47efa6ffc8ccc22aada108a7c33c6d419e3356ee07096b0a41027f9",
+      "assertion_id": "reject-invalid-signature"
+    }
+  ]
+}

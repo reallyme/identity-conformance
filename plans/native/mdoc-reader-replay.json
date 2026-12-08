@@ -1,0 +1,17 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited\nSPDX-License-Identifier: MIT OR Apache-2.0",
+  "schema": "reallyme.identity.native_mdoc_reader_replay.v1",
+  "taxonomy_source_sha256": "74e3569c48931e5b55ff1d824703e7fd7e3ef29cfb4687e1e007c1eeae76cf5f",
+  "requirement_sha256": "36521d4ea86e230ad1c2a35c84615d623960588e65a80ffe003538f84da2dc92",
+  "rmdoc_revision": "3c524f95633d5d023fd4b2bf283ac15ba8f1220f",
+  "codec_revision": "8bffad1732f2bec879042303a229a349b9e34ae6",
+  "codec_archive_sha256": "118ab0564f16d895b52fafc88e41b8b8819828ca5671f351dfcdfef9716b17da",
+  "local_lock_sha256": "44899d1be8000203643e0851fe7ed38635080da3a8663cb59e6de33a86c25a8c",
+  "rust_version": "1.100.1",
+  "binaries": {
+    "fresh_verified_sdk": "92aa48804a5e930e83ac6f69c60918e8c6f13e47ce901ee7d9238a4ded873ffc",
+    "test_native_batch": "1f18912084d0d182c7fda6bfc585f7d749631294a3ea47e009394281988896c7"
+  },
+  "ssi_revision": "d7050048d7dcf4418527db5e82101c300d07d18e",
+  "ssi_archive_sha256": "f2603451ad44d724d85b482b0394cff978b6b6516561c9c65f16c2aad618a310"
+}

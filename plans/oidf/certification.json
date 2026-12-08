@@ -46,7 +46,7 @@
     "pinned_ref": "release-v5.3.4",
     "commit": "23353b36957d6466010de767c812d2c91ed37638",
     "released_at": "2026-10-26",
-    "selection_reason": "Latest released conformance-suite tag observed after the OpenID4VCI/OpenID4VP certification launch; it is the production certification baseline for every role in this matrix."
+    "selection_reason": "Revision bound to the current certification matrix and its evidence contracts. The 5.3.5 candidate is tracked in plans/oidf/suite-qualification.json."
   },
   "execution_contract": {
     "runner": "scripts/run-test-plan.py",

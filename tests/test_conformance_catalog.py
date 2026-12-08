@@ -85,7 +85,7 @@ class ConformanceCatalogTests(unittest.TestCase):
             catalog,
         )
         self.assertIn("wallet.wia.technical_validity_seconds < 86,400", catalog)
-        self.assertIn("Verifies `126` feature files and `798` scenarios", catalog)
+        self.assertIn("Verifies `238` feature files and `1096` scenarios", catalog)
         self.assertIn("Verifies `5` suites and `39` test cases", catalog)
         self.assertIn("Upstream dependencies are excluded from CI", catalog)
 
@@ -93,7 +93,7 @@ class ConformanceCatalogTests(unittest.TestCase):
         summary = CATALOG.render_summary()
         self.assertIn("EU Architecture and Reference Framework", summary)
         self.assertIn("OpenID Conformance Suite", summary)
-        self.assertIn("`126` feature files and `798` scenarios", summary)
+        self.assertIn("`238` feature files and `1096` scenarios", summary)
         self.assertIn("`5` suites and `39` test cases", summary)
         self.assertIn("`main @ cfc383e4`", summary)
         self.assertIn("`main @ b0e22243`", summary)

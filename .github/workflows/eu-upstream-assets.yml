@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: eu-digital-identity-wallet/eudi-doc-testing-application
-          ref: 62c4ba73007ea25440e6ba24a651937bc692629b
+          ref: 31b0ed9f07458cd50c0d92ef59e84091515b5c88
           path: eudi-wallet-ui-tests
           persist-credentials: false
           lfs: false
@@ -76,7 +76,7 @@ jobs:
           version="$(tr -d '\n' < VERSION)"
           {
             printf '## EU upstream assets · Identity Conformance v%s\n\n' "${version}"
-            printf -- '- Wallet UI: 126 feature files, 798 scenarios\n'
+            printf -- '- Wallet UI: 238 feature files, 1,096 scenario definitions\n'
             printf -- '- ITB: 5 suites, 39 test cases\n'
             printf -- '- FCAF: Wallet assessment methodology inventory\n'
             printf -- '- Age Verification: profile and ZKP annex\n'
