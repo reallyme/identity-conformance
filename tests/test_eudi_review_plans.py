@@ -126,7 +126,7 @@ class ProtocolRevisionReviewTests(unittest.TestCase):
         self.plan = verifier.load_object(ROOT / "plans/eudi/protocol-revision-review.json")
 
     def test_review_covers_all_ten_reviewed_sources(self) -> None:
-        self.assertEqual(verifier.verify_revision_plan(self.plan, None), 17)
+        self.assertEqual(verifier.verify_revision_plan(self.plan, None), 22)
 
     def test_draft_cannot_be_relabelled_as_released(self) -> None:
         self.plan["sources"][0]["maturity"] = "released"

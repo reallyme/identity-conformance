@@ -105,6 +105,14 @@ FCAF_SPECIFICATIONS = {
 }
 FCAF_CASE_COUNTS = {VP_SPEC: 29, SD_JWT_SPEC: 52}
 REVIEW_CHECKOUTS = {
+    "eudi-ios-mdoc-ble-transport": (
+        "eu-digital-identity-wallet/eudi-lib-ios-iso18013-data-transfer",
+        "reference_implementation",
+    ),
+    "eudi-ios-mdoc-reader-certificate": (
+        "eu-digital-identity-wallet/eudi-lib-ios-iso18013-security",
+        "reference_implementation",
+    ),
     "openid4vp-mdl-age": ("openid-certification/OpenID4VP", "editor_draft"),
     "openid4vci-server-to-server": ("openid-certification/OpenID4VCI", "editor_draft"),
     "openid4vci-issuer-metadata-errata": ("openid-certification/OpenID4VCI", "editor_draft"),

@@ -11,6 +11,78 @@
   "execution_evidence": false,
   "sources": [
     {
+      "source_id": "eudi-ios-mdoc-ble-transport",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-ios-iso18013-data-transfer",
+      "commit": "4c0add851a3c5ada368c2b106013ceedec4278f9",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "Package.resolved",
+          "sha256": "3e91504e6c10715bd6745769d9cb5b40d65e84ac7577da44f6ee3620a7498d8f"
+        },
+        {
+          "path": "Sources/MdocDataTransfer18013/BLETransfer/ReaderIdent.swift",
+          "sha256": "cb399fc1a3cb599412e138646936a16981054a9d4a5e25856910a6fb4c79f099"
+        },
+        {
+          "path": "Sources/MdocDataTransfer18013/BLETransfer/BleMessageBuffer.swift",
+          "sha256": "d5f0b237fb7685dd54b8ca1151c299deddc23d4cf0ee9dfcfbbed51200ceb9dc"
+        },
+        {
+          "path": "Sources/MdocDataTransfer18013/BLETransfer/BleMainQueue.swift",
+          "sha256": "e2de8bc8cb0f8846e3e5c9a33b79c6c210ae33791960c9a34354ed424c8bf3ee"
+        },
+        {
+          "path": "Sources/MdocDataTransfer18013/BLETransfer/MDocGattCentral.swift",
+          "sha256": "4933037a085189fc197d84d5565246f1eab9430b7a5d851d2c41e198b8aa57e3"
+        },
+        {
+          "path": "Tests/MdocDataTransfer18013Tests/ReaderIdentTests.swift",
+          "sha256": "7a45fe03f6e90997f03dc93fd123191bc4498bb5f41dd085373edf82b467c800"
+        },
+        {
+          "path": "Tests/MdocDataTransfer18013Tests/BleMessageBufferTests.swift",
+          "sha256": "fa45c55c43b660659e8f710113702e0915b9e7c6207e4248cc4619d2083cfc84"
+        },
+        {
+          "path": "Tests/MdocDataTransfer18013Tests/BleMainQueueTests.swift",
+          "sha256": "b37f3d32d7794203c2ca01f92f6fb7959b21e8cce4b8089d854ceb44c8650733"
+        },
+        {
+          "path": "Tests/MdocDataTransfer18013Tests/GattServerLifetimeTests.swift",
+          "sha256": "1db88ba371cc9a807e47e875d36e6538351d7e32c523a00f5187a4b44e452447"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-ios-mdoc-reader-certificate",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-ios-iso18013-security",
+      "commit": "d91e0b7d692c7732a03db40f4b3c451c9fc4212f",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "Package.resolved",
+          "sha256": "2912c187b01288979fdd46080e77ebce1436555af495a8e1b12f69d5e90085a2"
+        },
+        {
+          "path": "Sources/MdocSecurity18013/x509certificates/SecurityHelpers.swift",
+          "sha256": "c51bef2ba1e6436b6afac890501c9388792a6324873f6874de41d953f9ec62b7"
+        },
+        {
+          "path": "Sources/MdocSecurity18013/EudiEtsi1196x2/EtsiTrustSource.swift",
+          "sha256": "2d6e626b59ab801e8c97a5524c91e982afbe19fc60c2de51fdc21c673e2fce68"
+        },
+        {
+          "path": "Tests/MdocSecurity18013Tests/ReaderCertificateProfileTests.swift",
+          "sha256": "0cc5e833a58a5a07b7589433a9d83da32452951e5b73ff56bd99f3fee09c53ac"
+        },
+        {
+          "path": "Tests/MdocSecurity18013Tests/PkixRevocationPolicyTests.swift",
+          "sha256": "d3f7241c52dd7fb311a746a023dca3e20e415b247fac92f025df9eeaf10d7832"
+        }
+      ]
+    },
+    {
       "source_id": "openid4vp-mdl-age",
       "checkout": "openid-certification/OpenID4VP",
       "commit": "66f5ff93130128d1662cc60fcd79185ffe0a2d30",
@@ -164,6 +236,46 @@
     }
   ],
   "cases": [
+    {
+      "case_id": "mdoc_ble_ident_preserves_received_key_wrapper",
+      "source_id": "eudi-ios-mdoc-ble-transport",
+      "scope": "reference_interoperability",
+      "expected": "Use the received EDeviceKeyBytes wrapper for the reader peripheral-server Ident. Compare preferred and wider tag encodings of the same key against the holder. The pinned holder re-encodes the tag before derivation.",
+      "owner": "reallyme/rmdoc",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "mdoc_ble_fragment_limit_and_candidate_reset",
+      "source_id": "eudi-ios-mdoc-ble-transport",
+      "scope": "native_adapter_interoperability",
+      "expected": "Accept a message at the configured limit and discard partial data on overflow or candidate rejection. Restart discovery for a rejected pre-Start candidate with an empty receive buffer.",
+      "owner": "reallyme/identity",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "mdoc_ble_ignores_stale_connection_callbacks",
+      "source_id": "eudi-ios-mdoc-ble-transport",
+      "scope": "physical_transport_interoperability",
+      "expected": "Serialize native connection transitions. Suppress delivery from a retired connection after a callback closes or replaces the candidate. Exercise disconnect and rediscovery on the shipping reader and holder builds.",
+      "owner": "reallyme/identity",
+      "verification": "deployment_case"
+    },
+    {
+      "case_id": "mdoc_reader_certificate_issuer_contact_profile",
+      "source_id": "eudi-ios-mdoc-reader-certificate",
+      "scope": "reference_interoperability",
+      "expected": "Exercise the reference leaf issuer alternative name to root subject alternative name equality policy separately from ISO 18013-5:2021 Table B.6 issuer-contact presence and syntax.",
+      "owner": "reallyme/rmdoc",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "eudi_reference_revocation_policy_is_explicit",
+      "source_id": "eudi-ios-mdoc-reader-certificate",
+      "scope": "reference_interoperability",
+      "expected": "Record that the pinned EUDI reference preset disables certificate revocation. Qualify a revocation claim separately under an explicit enabled policy with a revoked certificate and unavailable status.",
+      "owner": "reallyme/eudi",
+      "verification": "regression_case"
+    },
     {
       "case_id": "mdl_exact_element_precedes_substitution",
       "source_id": "openid4vp-mdl-age",
