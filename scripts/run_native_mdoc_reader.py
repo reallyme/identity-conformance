@@ -71,8 +71,11 @@ CASES = (
 
 def load_plan(body: bytes) -> dict:
     plan = json.loads(body)
-    revisions = ("rmdoc_revision", "codec_revision")
-    digests = ("taxonomy_source_sha256", "requirement_sha256", "codec_archive_sha256", "local_lock_sha256")
+    revisions = ("rmdoc_revision", "codec_revision", "ssi_revision")
+    digests = (
+        "taxonomy_source_sha256", "requirement_sha256", "codec_archive_sha256",
+        "ssi_archive_sha256", "local_lock_sha256",
+    )
     if (
         not isinstance(plan, dict)
         or plan.keys() != {"$comment", "schema", "binaries", "rust_version", *revisions, *digests}
@@ -159,30 +162,35 @@ def emit(plan: dict, plan_digest: str, runner_revision: str, producer: Path, exe
     return ROOT / relative
 
 
-def run(producer: Path, codec: Path, effective_lock: Path, artifacts: Path) -> Path:
+def run(producer: Path, codec: Path, ssi: Path, effective_lock: Path, artifacts: Path) -> Path:
     if (sys.platform, platform.machine()) != ("darwin", "arm64"):
         raise ReplayError(Reason.ENVIRONMENT)
     producer = producer.resolve(strict=True)
     codec = codec.resolve(strict=True)
+    ssi = ssi.resolve(strict=True)
     artifacts = artifacts.resolve(strict=True)
     runner_revision = clean_revision(ROOT)
     body = read_bounded(ROOT / PLAN_PATH, MAX_LOG_BYTES)
     plan = load_plan(body)
-    revisions = ((producer, plan["rmdoc_revision"]), (codec, plan["codec_revision"]), (ROOT, runner_revision))
+    revisions = (
+        (producer, plan["rmdoc_revision"]), (codec, plan["codec_revision"]),
+        (ssi, plan["ssi_revision"]), (ROOT, runner_revision),
+    )
     if any(clean_revision(root) != revision for root, revision in revisions):
         raise ReplayError(Reason.SOURCE)
     with tempfile.TemporaryDirectory(prefix="native-mdoc-reader-") as temporary:
         work = Path(temporary)
-        # Verify the archive used as the local Codec source and the lock used to
-        # build the pinned executables. The portable producer lock is audited separately.
-        archive = work / "codec.tar"
-        with archive.open("xb") as stream:
-            subprocess.run(
-                ["/usr/bin/git", "-C", codec, "archive", "--format=tar", plan["codec_revision"]],
-                stdout=stream, stderr=subprocess.DEVNULL, check=True, timeout=45,
-            )
-        if sha256(read_bounded(archive, MAX_INPUT_BYTES)) != plan["codec_archive_sha256"]:
-            raise ReplayError(Reason.SOURCE)
+        # The checked-in plan binds the local dependency archives and the lock
+        # that resolved them. The producer's tracked lock is audited separately.
+        for name, root in (("codec", codec), ("ssi", ssi)):
+            archive = work / f"{name}.tar"
+            with archive.open("xb") as stream:
+                subprocess.run(
+                    ["/usr/bin/git", "-C", root, "archive", "--format=tar", plan[f"{name}_revision"]],
+                    stdout=stream, stderr=subprocess.DEVNULL, check=True, timeout=45,
+                )
+            if sha256(read_bounded(archive, MAX_INPUT_BYTES)) != plan[f"{name}_archive_sha256"]:
+                raise ReplayError(Reason.SOURCE)
         snapshot(effective_lock, work / "Cargo.lock", maximum=MAX_INPUT_BYTES, digest=plan["local_lock_sha256"])
         for name, digest in plan["binaries"].items():
             destination = work / name
@@ -201,11 +209,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rmdoc-root", required=True, type=Path)
     parser.add_argument("--codec-root", required=True, type=Path)
+    parser.add_argument("--ssi-root", required=True, type=Path)
     parser.add_argument("--effective-lock", required=True, type=Path)
     parser.add_argument("--artifacts", required=True, type=Path)
     args = parser.parse_args()
     try:
-        print(run(args.rmdoc_root, args.codec_root, args.effective_lock, args.artifacts))
+        print(run(args.rmdoc_root, args.codec_root, args.ssi_root, args.effective_lock, args.artifacts))
     except ReplayError as error:
         print(error, file=sys.stderr)
         return 65
