@@ -4,7 +4,7 @@
   "license": "MIT OR Apache-2.0",
   "repository": "https://gitlab.com/openid/conformance-suite.git",
   "pinned_ref": "master",
-  "commit": "410812ef6bc72a84723c1685725edce3558e31e3",
+  "commit": "f3711e8eedea61ab1c0684587d98f823abd23ac7",
   "local_checkout": "upstream/oidf/openid-conformance-suite",
-  "observed_at": "2026-11-11"
+  "observed_at": "2026-12-08"
 }

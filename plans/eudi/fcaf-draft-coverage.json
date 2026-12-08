@@ -212,7 +212,7 @@
     }
   ],
   "submitted_update": {
-    "commit": "b977f28579e6033bd0da165265a21fc2cb8ccb5c",
+    "commit": "7339dbfa002ddebc41f4d669fb1f6f22d552bd79",
     "reference_versions": {
       "OpenID4VP": "1.0",
       "OpenID4VCI": "1.0",
@@ -222,19 +222,21 @@
       "CIR 2024/2982 amended": "(EU) 2026/1731"
     },
     "baseline_case_counts": {
-      "attestation_provider": 64,
+      "attestation_provider": 66,
       "relying_party": 64
     },
     "case_changes": {
       "added": [
         "WS_AP_IA_MainInteraction_030c",
+        "WS_AP_IA_MainInteraction_030d",
         "WS_AP_IA_ProtocolFlow_010a",
         "WS_AP_IA_ProtocolFlow_010b",
         "WS_AP_IA_ProtocolFlow_010c",
         "WS_AP_IA_ProtocolFlow_010d",
         "WS_AP_IA_ProtocolFlow_010e_UF",
         "WS_AP_IA_ProtocolFlow_010f_UF",
-        "WS_AP_IA_ProtocolFlow_010g_UF"
+        "WS_AP_IA_ProtocolFlow_010g_UF",
+        "WS_AP_SM_DeviceBinding_010d"
       ],
       "removed": [
         "WS_AP_MS_ProtocolMessages_034b",
@@ -486,15 +488,38 @@
       },
       {
         "scope": "vci_credential_request_encryption",
-        "expected_behavior": "Exercise plain and required encrypted Credential Requests as distinct cases. Confirm the selected proof algorithm against issuer metadata.",
+        "expected_behavior": "Cover required encryption and optional encryption separately. A plaintext request uses application/json and omits credential_response_encryption. An encrypted request uses application/jwt.",
         "case_ids": [
           "WS_AP_IA_MainInteraction_030b",
           "WS_AP_IA_MainInteraction_030c",
-          "WS_AP_SM_DeviceBinding_010b"
+          "WS_AP_IA_MainInteraction_030d"
         ],
         "related_coverage": [
           "oidf:vci_issuance_flow",
           "oidf:vci_credential_proof"
+        ]
+      },
+      {
+        "scope": "vci_key_attestation_proof_algorithm",
+        "expected_behavior": "Check the EUDI proof algorithm allowlist and support for the JWT proof algorithm advertised by the Credential Issuer for the requested Credential as separate controls.",
+        "case_ids": [
+          "WS_AP_SM_DeviceBinding_010b",
+          "WS_AP_SM_DeviceBinding_010d"
+        ],
+        "related_coverage": [
+          "oidf:vci_credential_proof",
+          "oidf:vci_key_attestation"
+        ]
+      },
+      {
+        "scope": "vp_request_object_authentication_failure",
+        "expected_behavior": "Abort without sending a Wallet response when an invalid signature or unsupported signature algorithm prevents authentication and the Wallet has no separately trusted response endpoint.",
+        "case_ids": [
+          "WS_RP_SM_RpIntegrity_013b_UF",
+          "WS_RP_SM_RpIntegrity_013c_UF"
+        ],
+        "related_coverage": [
+          "oidf:vp_request_signature"
         ]
       },
       {
@@ -566,12 +591,18 @@
       }
     ],
     "submitted_artifacts": {
-      "docs/fcaf/CHANGELOG.md": "64ab26ec54e1f8db519dee82ecea8cc22338cf20fb6752ee26b5be7e46fdb2cc",
+      "docs/fcaf/CHANGELOG.md": "32c5bfc979d70128fd897aa91c2f4c546c93add9e946177b56a384790721c0d9",
       "docs/fcaf/defaults.md": "ea7929ff27ace2f357f4ef7fbdef02757fbc763f5aa83e1dd43481e3bc2966ee",
       "docs/fcaf/references.md": "3eb2b7cfc92e55467996d3280ea0e01723b4fae8573078732fd962751aeef287",
       "docs/fcaf/suts/wallet_solution/attestation_provider/Interaction/ProtocolFlow/index.md": "2f04847329cabae6b161e2f04bd1fbd5d702b9b43cffe1759890c8ec098a4603",
-      "docs/fcaf/suts/wallet_solution/attestation_provider/baseline-tests.md": "16b17b4423025f3cdb4ed7c93f428d161580a0df00dc81d70b70af44d7ce6276",
-      "docs/fcaf/suts/wallet_solution/relying_party/baseline-tests.md": "02099ab184abe50690f43697067b76ac7dfb43c1c9f1462b12ccb0994aee28be"
+      "docs/fcaf/suts/wallet_solution/attestation_provider/baseline-tests.md": "c4caf94f8fa0f22f6658469ac5813be7ebaeaee80758f40ffe6a3c3d670e7bbc",
+      "docs/fcaf/suts/wallet_solution/relying_party/baseline-tests.md": "02099ab184abe50690f43697067b76ac7dfb43c1c9f1462b12ccb0994aee28be",
+      "docs/fcaf/suts/wallet_solution/attestation_provider/Interaction/MainInteraction/WS_AP_IA_MainInteraction_030c.md": "971b8abad7b2c8fb3016fb670583ed7bb7500817568c0a6c65093d0b60af562e",
+      "docs/fcaf/suts/wallet_solution/attestation_provider/Interaction/MainInteraction/WS_AP_IA_MainInteraction_030d.md": "9ca8750b0dc1d363781f85cd15e10c22f78a5ad7107a7d6c2e074cd60e63392a",
+      "docs/fcaf/suts/wallet_solution/attestation_provider/SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_010b.md": "004fccf3d8199080273f16f28fe2544974fa2696e22213e4f80d01a20185ca1c",
+      "docs/fcaf/suts/wallet_solution/attestation_provider/SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_010d.md": "0eaf0816016880fc1b97792625c13a57c9fb37a9108bf53ae74e15560c321316",
+      "docs/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity_013b_UF.md": "79c5d00ec383bf24a7588ba7f648c0273b0b331dfc2807ce896150b94d444b11",
+      "docs/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity_013c_UF.md": "6f9031a3e52410bf88c3d3a3d70aa44ff75087778ab12ec04d9c8ca7327d5661"
     },
     "site_lint": {
       "commit": "5b803e6c6bd8e326a3d3eb3650f8b454b30f3846",

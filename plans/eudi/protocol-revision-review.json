@@ -233,6 +233,306 @@
           "sha256": "98d153d1e03ece8e2d8d6e0e390697cc2e140fc46291794ada7e631cb843299e"
         }
       ]
+    },
+    {
+      "source_id": "openid4vci-interactive-authorization-error",
+      "checkout": "openid-certification/OpenID4VCI",
+      "commit": "ad5c98ae33b0b050b02b91ecc57ec3dd2077e647",
+      "maturity": "editor_draft",
+      "artifacts": [
+        {
+          "path": "1.1/openid-4-verifiable-credential-issuance-1_1.md",
+          "sha256": "f18f3fffb4534c6f24f0b379558c598db6500e12193c2c975f985fcf4c26bb03"
+        }
+      ]
+    },
+    {
+      "source_id": "openid4vp-signed-request-by-value-example",
+      "checkout": "openid-certification/OpenID4VP",
+      "commit": "d1c4f42dfc736d3aa7550149d127bd925b446493",
+      "maturity": "editor_draft",
+      "artifacts": [
+        {
+          "path": "1.0/openid-4-verifiable-presentations-1_0.md",
+          "sha256": "3ec401384cd53d797e3cfaefdc7bc28dd8bd6e6b9924d28ef3a4e34ec2dca6bd"
+        },
+        {
+          "path": "1.1/openid-4-verifiable-presentations-1_1.md",
+          "sha256": "69d428b668dd2e278757d51c58d9779ed3cfaaf73608f73682c746fe623de264"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-rulebook-non-qualified-category",
+      "checkout": "eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog",
+      "commit": "288d7b5d0cf6688a844bf596935fd2ae359fc9ba",
+      "maturity": "post_release_source",
+      "artifacts": [
+        {
+          "path": "template/attestation-rulebook-template.md",
+          "sha256": "bf5f597deeef2a9cfa9791b991a85aaba65431b62c0dddcd110c33a5802c9310"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-arf-payments-and-wallet-status",
+      "checkout": "eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework",
+      "commit": "456dbca433bfc9bf046c2cd3a332f028d8f32d35",
+      "maturity": "post_release_source",
+      "artifacts": [
+        {
+          "path": "docs/annexes/annex-2/annex-2.02-high-level-requirements-by-topic.md",
+          "sha256": "9c54048375ddf11ff8b943233508352ed5382abd095768fe221cf13ad51441ce"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-fcaf-december-reference-cases",
+      "checkout": "eu-digital-identity-wallet/eudi-doc-functional-conformance-assessment",
+      "commit": "7339dbfa002ddebc41f4d669fb1f6f22d552bd79",
+      "maturity": "assessment_draft",
+      "artifacts": [
+        {
+          "path": "docs/fcaf/suts/wallet_solution/attestation_provider/Interaction/MainInteraction/WS_AP_IA_MainInteraction_030c.md",
+          "sha256": "971b8abad7b2c8fb3016fb670583ed7bb7500817568c0a6c65093d0b60af562e"
+        },
+        {
+          "path": "docs/fcaf/suts/wallet_solution/attestation_provider/Interaction/MainInteraction/WS_AP_IA_MainInteraction_030d.md",
+          "sha256": "9ca8750b0dc1d363781f85cd15e10c22f78a5ad7107a7d6c2e074cd60e63392a"
+        },
+        {
+          "path": "docs/fcaf/suts/wallet_solution/attestation_provider/SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_010b.md",
+          "sha256": "004fccf3d8199080273f16f28fe2544974fa2696e22213e4f80d01a20185ca1c"
+        },
+        {
+          "path": "docs/fcaf/suts/wallet_solution/attestation_provider/SecurityMechanisms/DeviceBinding/WS_AP_SM_DeviceBinding_010d.md",
+          "sha256": "0eaf0816016880fc1b97792625c13a57c9fb37a9108bf53ae74e15560c321316"
+        },
+        {
+          "path": "docs/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity_013b_UF.md",
+          "sha256": "79c5d00ec383bf24a7588ba7f648c0273b0b331dfc2807ce896150b94d444b11"
+        },
+        {
+          "path": "docs/fcaf/suts/wallet_solution/relying_party/SecurityMechanisms/RpIntegrity/WS_RP_SM_RpIntegrity_013c_UF.md",
+          "sha256": "6f9031a3e52410bf88c3d3a3d70aa44ff75087778ab12ec04d9c8ca7327d5661"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-android-wallet-core-december",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-android-wallet-core",
+      "commit": "5988be9b9a5331e15909eb3e2318fb3d028961b8",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "READER_AUTHENTICATION.md",
+          "sha256": "9d056a1bd01eb6c68e72c1e57c6579e5a4c95f62c550bc672e1d8590a9583273"
+        },
+        {
+          "path": "wallet-core/src/test/java/eu/europa/ec/eudi/wallet/internal/SdJwtVcPresentationTest.kt",
+          "sha256": "ae5e0acbec184c349a269ef38970149473b77d454f95ac1ab2dcb3a9016ef939"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-ios-wallet-kit-december",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-ios-wallet-kit",
+      "commit": "4504071f56ce5ca7ffa078e98fac5b06bc076697",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "Tests/EudiWalletKitTests/MandatoryClaimsTests.swift",
+          "sha256": "1abd2b75f682c85dfac9ea3df83d9d4d2a9dc5f2542e19813aa8e8b00c2962cf"
+        },
+        {
+          "path": "Tests/EudiWalletKitTests/IssuanceNotificationTests.swift",
+          "sha256": "535909fa772119aa34d30dcb4263c31eda614680c59cb0fa1384f566e354de11"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-swift-vci-response-encryption",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-ios-openid4vci-swift",
+      "commit": "1f9c70e5402380839c79b44d43c1d6485f40da4c",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "Tests/Entities/ResponseEncryptionInvariantTests.swift",
+          "sha256": "eb105803dcc689e70e00bb9541968f52f0aeee1657e2c3d47666a031ab64fa0a"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-jvm-vp-multisigned-client-prefix",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-jvm-openid4vp-kt",
+      "commit": "7bd22d267af5083e2e2ae9127aeed4545eaa6873",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "src/test/kotlin/eu/europa/ec/eudi/openid4vp/internal/request/RequestAuthenticatorTest.kt",
+          "sha256": "87a54adadcc136df87d68438295a74ba6afe8f97834180ce3e498deb336b006a"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-jvm-sdjwt-serialization",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-jvm-sdjwt-kt",
+      "commit": "19e124d2dc95dfd71777819a9b66950ebae7e965",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "src/main/kotlin/eu/europa/ec/eudi/sdjwt/SdJwtSerialization.kt",
+          "sha256": "6050013ea9d9feefe7377504d5e9f2531a0e60675a2aadabc622571fd88f2148"
+        },
+        {
+          "path": "src/test/kotlin/eu/europa/ec/eudi/sdjwt/SdJwtVerifierTest.kt",
+          "sha256": "70c4e4d90e0e14faaf3da564f333227035193533b131b0c40512ddd13b924182"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-etsi-certificate-name-context",
+      "checkout": "eu-digital-identity-wallet/eudi-lib-kmp-etsi-1196x2",
+      "commit": "3c16f63f2f2ec74f639f82b6c273c1a6d494261f",
+      "maturity": "reference_implementation",
+      "artifacts": [
+        {
+          "path": "consultation/src/commonTest/kotlin/eu/europa/ec/eudi/etsi1196x2/consultation/certs/CertificateConstraintsEvaluationsLegalPersonDNTest.kt",
+          "sha256": "713450283b7f58dfb231d99b44a293bf815432bb523e78ff81a2be56fb574d8b"
+        }
+      ]
+    },
+    {
+      "source_id": "oidf-suite-development-jws-thumbprint",
+      "checkout": "openid-certification/conformance-suite",
+      "commit": "f3711e8eedea61ab1c0684587d98f823abd23ac7",
+      "maturity": "unreleased_suite",
+      "artifacts": [
+        {
+          "path": "src/main/java/net/openid/conformance/condition/client/AbstractVerifyJwsSignature.java",
+          "sha256": "5f15bdd0b97e11e834c370432e44fd0dd8295ed6f737e3296c417598c274d97d"
+        }
+      ]
+    },
+    {
+      "source_id": "openid4vci-key-attestation-nonce-errata",
+      "checkout": "openid-certification/OpenID4VCI",
+      "commit": "6827b4b6ed1deb7f6ae87cf12ce043c491983879",
+      "maturity": "editor_draft",
+      "artifacts": [
+        {
+          "path": "1.0/openid-4-verifiable-credential-issuance-1_0.md",
+          "sha256": "4df3aa397be06e3e53b172a8913c4f1947d4188fdf9bdda22541e650f1a22b62"
+        },
+        {
+          "path": "1.1/openid-4-verifiable-credential-issuance-1_1.md",
+          "sha256": "b1361f94e0e74d55e7877c3aa2e2b49e4f3adceb74bf3334348b19dd70e5c608"
+        }
+      ]
+    },
+    {
+      "source_id": "openid4vp-siop-informative-editor-proposal",
+      "checkout": "openid-certification/OpenID4VP",
+      "commit": "29c3af408484cfdc9bc2f7b17017bb62941b4ad4",
+      "maturity": "editor_draft",
+      "artifacts": [
+        {
+          "path": "1.0/openid-4-verifiable-presentations-1_0.md",
+          "sha256": "a800e2c0305f0873bef3b872e5ccf830e76c49b799690de77c0bcbe6c31b0bb1"
+        },
+        {
+          "path": "1.1/openid-4-verifiable-presentations-1_1.md",
+          "sha256": "f053ee50b28d1882ddd6a4852972a85a792ba0188f9efdf08e273b7f3bebfa87"
+        }
+      ]
+    },
+    {
+      "source_id": "openid4vp-selective-disclosure-editor-proposal",
+      "checkout": "openid-certification/OpenID4VP",
+      "commit": "74323633a22d1b902384455b150d696a62946ef4",
+      "maturity": "editor_draft",
+      "artifacts": [
+        {
+          "path": "1.0/openid-4-verifiable-presentations-1_0.md",
+          "sha256": "a6b58668c3afe92a1cff3865d39ddc9ca33105b2fbb38ce0e5fc8f2471e24927"
+        },
+        {
+          "path": "1.1/openid-4-verifiable-presentations-1_1.md",
+          "sha256": "da4a1ac8b078a7c5697ea7a6a775f7e61a4e77b465664f416acf3b0392cc8ecb"
+        }
+      ]
+    },
+    {
+      "source_id": "eudi-arf-natural-person-representation",
+      "checkout": "eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework",
+      "commit": "f3d751f1e40ad93b67bf551c262ccd093e22ebc8",
+      "maturity": "discussion_paper",
+      "artifacts": [
+        {
+          "path": "docs/discussion-topics/i-natural-person-representing-another-natural-person.md",
+          "sha256": "172fa04da371e1ce384826dddd280d040d2ba17a7b7c2a23d4bb615660fa16f0"
+        }
+      ]
+    },
+    {
+      "source_id": "oidf-suite-eu-pki-review",
+      "checkout": "openid-certification/conformance-suite",
+      "commit": "1bddc3bbead9f97e852bc51e4abe27305d2fa7e0",
+      "maturity": "unreleased_suite",
+      "artifacts": [
+        {
+          "path": "src/main/java/net/openid/conformance/condition/client/lote/TrustPurpose.java",
+          "sha256": "ee55705f32bd2571ad0983ae48a5e077726d07d3731d8cfb3ab8c292e01df242"
+        },
+        {
+          "path": "src/main/java/net/openid/conformance/condition/client/lote/ValidateLoteSignature.java",
+          "sha256": "70979f91705cb33f964d8be1a9495daef083feca7727e6b45e3d77a441648e10"
+        },
+        {
+          "path": "src/main/java/net/openid/conformance/condition/client/lote/ExtractLoteTrustAnchors.java",
+          "sha256": "89efc4f8e6e3c0509272d161920d3d6c1e1ed61fccc90e0b5ddf385ccbb77c40"
+        },
+        {
+          "path": "src/main/java/net/openid/conformance/condition/client/VerifyStatusListTokenSignature.java",
+          "sha256": "155ea756cc85f2b1a32e39ed35f0a87a997f944800131e89b6091b47ac459199"
+        },
+        {
+          "path": "src/main/java/net/openid/conformance/sequence/client/ValidateSdJwtVcCredentialClaims.java",
+          "sha256": "9b8a27a2d45693cc9e585df659b0b92a8e4a8e292cc194870e6a08d551827898"
+        },
+        {
+          "path": "src/test/java/net/openid/conformance/condition/client/lote/ValidateLoteSignature_UnitTest.java",
+          "sha256": "e9c1bc78693e10feab201d76e62f7e275d93c5d5e590875b65226722b3e69bcf"
+        },
+        {
+          "path": "src/test/java/net/openid/conformance/condition/client/VerifyStatusListTokenSignature_UnitTest.java",
+          "sha256": "10dcc053f1255a6d9048b94d6689bf974445586ad3532588ea4f2be1a3c8ffeb"
+        },
+        {
+          "path": "scripts/test-configs-rp-against-op/vp-wallet-test-config-builtin-mdl-lote.json",
+          "sha256": "66c1c38440e37c5c65a6222d8133952f3f6912f06084f9818a45b37aebb19051"
+        },
+        {
+          "path": "scripts/test-configs-rp-against-op/vp-wallet-test-config-builtin-pid-lote.json",
+          "sha256": "721573e9db88aa6332468c938187ad721a3522af3b4a1e2f2a2e36ecd043708f"
+        }
+      ]
+    },
+    {
+      "source_id": "haip-response-encryption-editor-draft",
+      "checkout": "openid-certification/oid4vc-haip",
+      "commit": "cf7207c940b717162fb78fe4c4756fed8047aaae",
+      "maturity": "editor_draft",
+      "artifacts": [
+        {
+          "path": "1.0/openid4vc-high-assurance-interoperability-profile-1_0.md",
+          "sha256": "eea03eed635ead8ecd696a7b23e50051d98150139ad1bd42d7f5f6b80d494d2d"
+        },
+        {
+          "path": "1.1/openid4vc-high-assurance-interoperability-profile-1_1.md",
+          "sha256": "aca91e4fb2b8e5f224fcd6e967be9dd31d5cebf3c0e5c67bcc81cad72a3f5b47"
+        }
+      ]
     }
   ],
   "cases": [
@@ -411,6 +711,198 @@
       "expected": "The Age Verification Longfellow integration preserves the received namespace and data element order when building the proof inputs. Exercise this case if the candidate profile is deployed.",
       "owner": "reallyme/zk",
       "verification": "deployment_case"
+    },
+    {
+      "case_id": "vci_interactive_authorization_error_field",
+      "source_id": "openid4vci-interactive-authorization-error",
+      "scope": "draft_interoperability",
+      "expected": "For HTTP 403 with insufficient_authorization in the 1.1 Interactive Authorization draft, read the error field and require the documented interaction data.",
+      "owner": "reallyme/openid4vci",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "vp_signed_request_by_value_example",
+      "source_id": "openid4vp-signed-request-by-value-example",
+      "scope": "draft_interoperability",
+      "expected": "Use the corrected x509_san_dns client identifier, fragment response mode, and HTTPS redirect URI when deriving example fixtures from the editor manuscripts.",
+      "owner": "reallyme/openid4vp",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "eaa_template_category_change_request",
+      "source_id": "eudi-rulebook-non-qualified-category",
+      "scope": "post_release_source_review",
+      "expected": "Record the template proposal for urn:etsi:esi:eaa:eu:non-qualified separately from ETSI TS 119 472-1 v1.2.1, which forbids category on non-qualified EAAs. The template removed its cryptographically_bound_to guidance.",
+      "owner": "reallyme/eudi",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "arf_payments_and_wallet_status_conditions",
+      "source_id": "eudi-arf-payments-and-wallet-status",
+      "scope": "post_release_source_review",
+      "expected": "Track SUA_08, SUA_09 and WPSM_05 in the post-v3.0.0 text. Check legal authorization and the applicable accepted common technical specification before planning risk-signal and Wallet Provider status controls.",
+      "owner": "reallyme/wallet",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "fcaf_draft_invalid_request_object_no_response",
+      "source_id": "eudi-fcaf-december-reference-cases",
+      "scope": "assessment_planning",
+      "expected": "Abort the presentation without a verifier response when Request Object authentication fails because its signature is invalid or its signature algorithm is unsupported.",
+      "owner": "reallyme/wallet",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "fcaf_draft_issuance_proof_algorithm_checks",
+      "source_id": "eudi-fcaf-december-reference-cases",
+      "scope": "assessment_planning",
+      "expected": "Check the EUDI proof algorithm allowlist and issuer-advertised support as separate controls.",
+      "owner": "reallyme/openid4vci",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "fcaf_draft_credential_request_encryption",
+      "source_id": "eudi-fcaf-december-reference-cases",
+      "scope": "assessment_planning",
+      "expected": "Encrypt the Credential Request when required by the issuer. If issuer encryption is optional and the Wallet sends plaintext, omit credential_response_encryption.",
+      "owner": "reallyme/openid4vci",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "eudi_reader_auth_per_document_request",
+      "source_id": "eudi-android-wallet-core-december",
+      "scope": "reference_interoperability",
+      "expected": "Evaluate ReaderAuth for each DocRequest. Exercise mixed outcomes so a valid document request cannot authorize another request in the same message.",
+      "owner": "reallyme/wallet",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "eudi_sdjwt_does_not_disclose_unrequested_claims",
+      "source_id": "eudi-android-wallet-core-december",
+      "scope": "reference_interoperability",
+      "expected": "Test a request whose SD-JWT disclosure bundles requested and unrequested claim values. Keep the unrequested values private.",
+      "owner": "reallyme/wallet",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "eudi_wallet_issued_type_and_mandatory_claims",
+      "source_id": "eudi-ios-wallet-kit-december",
+      "scope": "reference_interoperability",
+      "expected": "Reject an issued credential with a different requested type. Exercise checks for missing mandatory claims when the profile enables them, including integer mdoc map keys.",
+      "owner": "reallyme/wallet",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "eudi_wallet_rejects_plaintext_credential_downgrade",
+      "source_id": "eudi-swift-vci-response-encryption",
+      "scope": "reference_interoperability",
+      "expected": "Reject a plaintext credential response after the Wallet requests response encryption.",
+      "owner": "reallyme/openid4vci",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "eudi_dc_api_multisigned_request_client_prefix",
+      "source_id": "eudi-jvm-vp-multisigned-client-prefix",
+      "scope": "reference_interoperability",
+      "expected": "Match the configured supported client identifier prefix across signatures. A malformed client identifier fails validation regardless of signature order.",
+      "owner": "reallyme/openid4vp",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "eudi_sdjwt_requires_valid_disclosure_segments",
+      "source_id": "eudi-jvm-sdjwt-serialization",
+      "scope": "reference_interoperability",
+      "expected": "Exercise an empty interior disclosure and the valid trailing delimiter for an SD-JWT without a key binding JWT. Preserve valid JSON null claims during decoding.",
+      "owner": "reallyme/ssi",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "eudi_etsi_subject_and_issuer_name_constraints",
+      "source_id": "eudi-etsi-certificate-name-context",
+      "scope": "reference_interoperability",
+      "expected": "Exercise legal-person ETSI name constraints using separate subject and issuer cases. Require organizationIdentifier in the legal-person subject and apply the applicable issuer-name constraints independently.",
+      "owner": "reallyme/eudi",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "oidf_master_certificate_thumbprint_key_selection",
+      "source_id": "oidf-suite-development-jws-thumbprint",
+      "scope": "suite_qualification",
+      "expected": "Check matching and conflicting certificate thumbprints and a configured bare JWK separately. Keep certificate-based product trust checks and verify the signature over the original JWS protected header.",
+      "owner": "reallyme/openid4vp",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "key_attestation_nonce_is_issuer_policy_in_editor_proposal",
+      "source_id": "openid4vci-key-attestation-nonce-errata",
+      "scope": "draft_interoperability",
+      "expected": "Keep freshness of the JWT proof distinct from a nonce inside its key attestation. In the proposed editor change, the Credential Issuer decides whether the attestation needs a nonce. A nonce in the attestation must match the server-issued c_nonce. The proof must still satisfy its own nonce and key possession requirements.",
+      "owner": "reallyme/openid4vci",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "openid_combined_response_uses_id_token_per_applicable_oidc_profile",
+      "source_id": "openid4vp-siop-informative-editor-proposal",
+      "scope": "draft_interoperability",
+      "expected": "In the editor proposal, vp_token id_token uses an OpenID Connect ID Token or a profile extension such as SIOPv2. The static-discovery audience rule still uses https://self-issued.me/v2. The optional SIOPv2 example uses subject_signed_id_token.",
+      "owner": "reallyme/openid4vp",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "openid4vp_selective_disclosure_depends_on_credential_format",
+      "source_id": "openid4vp-selective-disclosure-editor-proposal",
+      "scope": "draft_interoperability",
+      "expected": "The proposal treats issuer- and device-signed mdoc data elements as selectively disclosable. In SD-JWT VC, only values carried in disclosures are selectively disclosable, and selecting a nested value requires its ancestor disclosures. A jwt_vc_json credential has no selectively disclosable claims.",
+      "owner": "reallyme/openid4vp",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "openid4vp_omitted_claims_and_unrequested_transaction_data",
+      "source_id": "openid4vp-selective-disclosure-editor-proposal",
+      "scope": "draft_interoperability",
+      "expected": "When claims is absent, disclose only mandatory content. Exclude unselected selectively disclosable claims and unrequested transaction data.",
+      "owner": "reallyme/openid4vp",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "arf_natural_person_representation_mandate_models",
+      "source_id": "eudi-arf-natural-person-representation",
+      "scope": "post_release_source_review",
+      "expected": "Track representation with no mandate, an attestation-based mandate, and a signature-based mandate as separate design paths. Relate each to its authorization evidence when the applicable profile is published.",
+      "owner": "reallyme/identity-conformance",
+      "verification": "source_review"
+    },
+    {
+      "case_id": "oidf_eu_pki_verify_lote_signer_and_thumbprint",
+      "source_id": "oidf-suite-eu-pki-review",
+      "scope": "unreleased_suite_qualification",
+      "expected": "Validate the configured LoTE signer and, where present, match its x5t#o digest to the signer certificate before extracting trust anchors.",
+      "owner": "reallyme/identity-conformance",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "oidf_eu_pki_separate_trust_purposes",
+      "source_id": "oidf-suite-eu-pki-review",
+      "scope": "unreleased_suite_qualification",
+      "expected": "Exercise purpose-specific credential, client attestation, key attestation, Request Object, and status-list trust sources. Qualify mDL and SD-JWT PID independently and fail an issued SD-JWT VC whose configured trust source rejects the signing chain.",
+      "owner": "reallyme/identity-conformance",
+      "verification": "deployment_case"
+    },
+    {
+      "case_id": "oidf_eu_pki_status_signer_requires_issuer_or_explicit_trust",
+      "source_id": "oidf-suite-eu-pki-review",
+      "scope": "unreleased_suite_qualification",
+      "expected": "Validate the status signature and bind its key to the credential issuer through its certificate key or published key set. A separate status issuer requires the configured status-list trust source to validate its certificate chain.",
+      "owner": "reallyme/identity-conformance",
+      "verification": "regression_case"
+    },
+    {
+      "case_id": "haip_draft_redirect_and_dc_api_response_encryption",
+      "source_id": "haip-response-encryption-editor-draft",
+      "scope": "HAIP 1.1 editor draft response encryption",
+      "expected": "The 1.1 editor draft proposes both ECDH-ES and JOSE HPKE response encryption for redirects and the Digital Credentials API. Check all four combinations and the invalid_request outcome when there is no mutually supported advertised algorithm. The change to the 1.0 working manuscript clarifies DCQL query wording. HAIP 1.0 Final governs released conformance.",
+      "owner": "reallyme/identity-conformance",
+      "verification": "regression_case"
     }
   ]
 }

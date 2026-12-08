@@ -40,14 +40,14 @@
           {
             "name": "android",
             "root": "src/test/resources/features/android",
-            "feature_file_count": 64,
-            "scenario_count": 404
+            "feature_file_count": 119,
+            "scenario_count": 551
           },
           {
             "name": "ios",
             "root": "src/test/resources/features/ios",
-            "feature_file_count": 62,
-            "scenario_count": 394
+            "feature_file_count": 119,
+            "scenario_count": 545
           }
         ]
       }

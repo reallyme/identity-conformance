@@ -2,7 +2,7 @@
   "schema_version": 2,
   "copyright": "Copyright © 2026 ReallyMe Technologies Limited. All rights reserved",
   "license": "MIT OR Apache-2.0",
-  "observed_at": "2026-11-12",
+  "observed_at": "2026-12-08",
   "purpose": "eudi-wallet-conformance-and-interoperability-source-pins",
   "sources": [
     {
@@ -22,7 +22,7 @@
     },
     {
       "source_id": "eudi-attestation-rulebooks", "role": "engineering_reference_catalog", "coverage_class": "engineering_reference",
-      "repository": "https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog", "ref": "main", "update_strategy": "default_branch", "commit": "36f8adcf914ac06cac18d685add04e0a8a06d685", "license": "unverified_no_root_license", "certification_claim": false,
+      "repository": "https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog", "ref": "main", "update_strategy": "default_branch", "commit": "288d7b5d0cf6688a844bf596935fd2ae359fc9ba", "license": "unverified_no_root_license", "certification_claim": false,
       "local_checkout": "upstream/eudi/checkouts/eudi-doc-attestation-rulebooks-catalog"
     },
     {
@@ -32,7 +32,7 @@
     },
     {
       "source_id": "eudi-functional-tests", "role": "released_engineering_test_asset", "coverage_class": "official_test_asset",
-      "repository": "https://github.com/eu-digital-identity-wallet/eudi-doc-testing-application", "ref": "2026.Q1", "update_strategy": "latest_tag", "commit": "62c4ba73007ea25440e6ba24a651937bc692629b", "license": "unverified_no_root_license", "certification_claim": false,
+      "repository": "https://github.com/eu-digital-identity-wallet/eudi-doc-testing-application", "ref": "2026.Q4", "update_strategy": "latest_tag", "commit": "31b0ed9f07458cd50c0d92ef59e84091515b5c88", "license": "unverified_no_root_license", "certification_claim": false,
       "local_checkout": "upstream/eudi/checkouts/eudi-doc-testing-application"
     },
     {

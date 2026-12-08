@@ -95,7 +95,9 @@ class FcafDraftCoverageTests(unittest.TestCase):
         self.assertIs(error.exception.reason, verifier.ReviewPlanErrorReason.INVALID_COVERAGE_MAPPING)
 
     def test_new_cases_require_related_coverage(self) -> None:
-        self.plan["submitted_update"]["related_cases"][0]["case_ids"].pop()
+        related = self.plan["submitted_update"]["related_cases"]
+        proof = next(entry for entry in related if entry["scope"] == "vci_key_attestation_proof_algorithm")
+        proof["case_ids"].remove("WS_AP_SM_DeviceBinding_010d")
         with self.assertRaises(verifier.ReviewPlanError) as error:
             verifier.verify_fcaf_plan(self.plan, self.baseline, None)
         self.assertIs(error.exception.reason, verifier.ReviewPlanErrorReason.INVALID_COVERAGE_MAPPING)
@@ -125,8 +127,8 @@ class ProtocolRevisionReviewTests(unittest.TestCase):
     def setUp(self) -> None:
         self.plan = verifier.load_object(ROOT / "plans/eudi/protocol-revision-review.json")
 
-    def test_review_covers_all_ten_reviewed_sources(self) -> None:
-        self.assertEqual(verifier.verify_revision_plan(self.plan, None), 22)
+    def test_review_covers_every_pinned_source(self) -> None:
+        self.assertEqual(verifier.verify_revision_plan(self.plan, None), 46)
 
     def test_draft_cannot_be_relabelled_as_released(self) -> None:
         self.plan["sources"][0]["maturity"] = "released"
@@ -141,7 +143,9 @@ class ProtocolRevisionReviewTests(unittest.TestCase):
         self.assertIs(error.exception.reason, verifier.ReviewPlanErrorReason.INVALID_CLAUSE)
 
     def test_review_requires_a_case_for_each_source(self) -> None:
-        self.plan["cases"].pop()
+        self.plan["cases"] = [
+            case for case in self.plan["cases"] if case["source_id"] != "oidf-suite-eu-pki-review"
+        ]
         with self.assertRaises(verifier.ReviewPlanError) as error:
             verifier.verify_revision_plan(self.plan, None)
         self.assertIs(error.exception.reason, verifier.ReviewPlanErrorReason.INVALID_CASE)
