@@ -16,6 +16,7 @@ import secrets
 import subprocess
 import sys
 import tempfile
+import tomllib
 from typing import NamedTuple
 
 from run_native_credential_request import (
@@ -34,6 +35,8 @@ from run_native_credential_request import (
 
 
 PRODUCER = "reallyme/openid4vp"
+IDENTITY = "reallyme/identity"
+SUBMISSION = "command:identity.openid4vp.authorization_response.submit"
 COMMAND = "openid4vp-execution-replay"
 RESULTS = Path("results/local") / COMMAND
 CAMPAIGN = Path("conformance/oidf/evidence/local-2026-12-08/suite-observations.json")
@@ -57,6 +60,14 @@ KINDS = {
     "conformance_result": "interoperability",
 }
 TEST_SYMBOL = re.compile(r"fn ([A-Za-z0-9_]+)\(")
+REVISION = re.compile(r"[0-9a-f]{40}")
+COMPONENT = re.compile(r"[a-z][a-z0-9-]*")
+OPENID4VP_SOURCE_LOCK = Path("conformance/oidf/build-sources.toml")
+SUBMISSION_SOURCE_LOCK = Path("contracts/coverage/openid4vp-submission-build.toml")
+SUBMISSION_PACKAGES = (
+    "--package", "reallyme-identity-oidf-openid4vp-wallet-harness",
+    "--package", "reallyme-identity-oidf-openid4vp-wallet-host",
+)
 
 
 class Execution(NamedTuple):
@@ -98,9 +109,49 @@ def execute(argv, cwd, timeout: int, maximum: int = MAX_LOG_BYTES):
     return out, Execution(started, completed, sha256(out), sha256(err))
 
 
-def test_targets(root: Path):
+def build_fixtures(root: Path, owner: str, config: Path | None):
+    if config is None:
+        if owner == IDENTITY:
+            raise ReplayError(Reason.SOURCE)
+        return []
+
+    source_lock = SUBMISSION_SOURCE_LOCK if owner == IDENTITY else OPENID4VP_SOURCE_LOCK
+    paths = (Path("Cargo.lock"), source_lock)
+    lock = tomllib.loads(read_bounded(confined_file(root, source_lock.as_posix()), MAX_LOG_BYTES).decode())
+    sources = lock.get("sources")
+    if set(lock) != {"sources"} or not isinstance(sources, dict) or "ssi" not in sources:
+        raise ReplayError(Reason.SOURCE)
+    allowed = {root}
+    for component, revision in sources.items():
+        if not COMPONENT.fullmatch(component) or not isinstance(revision, str) or not REVISION.fullmatch(revision):
+            raise ReplayError(Reason.SOURCE)
+        checkout = root.parent / component
+        if checkout.resolve(strict=True) != checkout or clean_revision(checkout) != revision:
+            raise ReplayError(Reason.SOURCE)
+        allowed.add(checkout)
+    settings = tomllib.loads(read_bounded(config, MAX_LOG_BYTES).decode())
+    if set(settings) != {"patch"} or set(settings["patch"]) != {"crates-io"}:
+        raise ReplayError(Reason.SOURCE)
+    for patch in settings["patch"]["crates-io"].values():
+        if set(patch) != {"path"} or not isinstance(patch["path"], str):
+            raise ReplayError(Reason.SOURCE)
+        source = Path(patch["path"])
+        if source.resolve(strict=True) != source or not any(source.is_relative_to(path) for path in allowed):
+            raise ReplayError(Reason.SOURCE)
+
+    return [{
+        "repository": owner, "path": path.as_posix(),
+        "sha256": sha256(read_bounded(confined_file(root, path.as_posix()), MAX_INPUT_BYTES)),
+    } for path in paths]
+
+
+def test_targets(root: Path, owner: str, config: Path | None):
+    cargo = ["cargo"]
+    if config is not None:
+        cargo.extend(("--config", config))
+    scope = SUBMISSION_PACKAGES if owner == IDENTITY else ("--workspace", "--all-features")
     compiled, _ = execute(
-        ["cargo", "test", "--locked", "--offline", "--workspace", "--all-features",
+        [*cargo, "test", "--locked", "--offline", *scope,
          "--no-run", "--message-format=json"],
         root, 900, MAX_INPUT_BYTES,
     )
@@ -184,11 +235,12 @@ def selected(requirement_id: str) -> bool:
     return requirement_id.startswith(("oidf:vp_", *CLAIM_PREFIXES)) or requirement_id in COMMANDS
 
 
-def bound_checks(inventory, ledger):
-    if inventory["taxonomy_source_sha256"] != ledger["taxonomy_source_sha256"] or ledger["repository"] != PRODUCER:
+def bound_checks(inventory, ledger, owner=PRODUCER):
+    if inventory["taxonomy_source_sha256"] != ledger["taxonomy_source_sha256"] or ledger["repository"] != owner:
         raise ReplayError(Reason.SOURCE)
+    in_scope = (lambda key: key == SUBMISSION) if owner == IDENTITY else selected
     required = {r["requirement_id"]: r for r in inventory["requirements"]
-                if r["owner_repository"] == PRODUCER and selected(r["requirement_id"])}
+                if r["owner_repository"] == owner and in_scope(r["requirement_id"])}
     checks = []
     for row in ledger["requirements"]:
         key = row["requirement_id"]
@@ -227,7 +279,8 @@ def emit(staged, relative_output, check, evidence, run_id, provenance, selector,
         "$comment": NOTICE, "schema": "reallyme.identity.conformance_execution_observation.v1",
         **binding, **provenance, "evidence_class": evidence_class, "case_kind": KINDS[evidence_class],
         "test": {
-            "repository": PRODUCER, "path": evidence["path"], "symbol": evidence["symbol"],
+            "repository": provenance["producer"]["repository"],
+            "path": evidence["path"], "symbol": evidence["symbol"],
             "selector": selector, "source_sha256": evidence["source_sha256"],
             "assertion_ids": [assertion],
         },
@@ -240,7 +293,7 @@ def emit(staged, relative_output, check, evidence, run_id, provenance, selector,
     })
 
 
-def run(producer: Path, taxonomy: Path, ledger_path: Path, exports):
+def run(producer: Path, taxonomy: Path, ledger_path: Path, exports, owner=PRODUCER, config=None):
     if (sys.platform, platform.machine()) != ("darwin", "arm64"):
         raise ReplayError(Reason.ENVIRONMENT)
     producer_revision = clean_revision(producer)
@@ -250,10 +303,11 @@ def run(producer: Path, taxonomy: Path, ledger_path: Path, exports):
     ledger = read_json(ledger_path)
     if ledger["generated_by"]["source_revision"] != producer_revision:
         raise ReplayError(Reason.SOURCE)
-    checks = bound_checks(inventory, ledger)
-    targets = test_targets(producer)
-    catalogue, observed, oidf = replay_oidf(producer, taxonomy, exports)
-    identity = {"repository": PRODUCER, "source_revision": producer_revision}
+    checks = bound_checks(inventory, ledger, owner)
+    fixtures = build_fixtures(producer, owner, config)
+    targets = test_targets(producer, owner, config)
+    archive = replay_oidf(producer, taxonomy, exports) if owner == PRODUCER else None
+    identity = {"repository": owner, "source_revision": producer_revision}
     manifest = Path(__file__).resolve().relative_to(ROOT)
     version, _ = execute(["rustc", "--version"], producer, 30)
     provenance = {
@@ -267,7 +321,7 @@ def run(producer: Path, taxonomy: Path, ledger_path: Path, exports):
         },
         "environment": {"platform": "macos", "architecture": "aarch64",
                         "toolchains": [{"name": "rust", "version": version.decode().split()[1]}]},
-        "fixtures": [],
+        "fixtures": fixtures,
     }
 
     parent = ROOT / RESULTS
@@ -289,12 +343,14 @@ def run(producer: Path, taxonomy: Path, ledger_path: Path, exports):
             if sha256(binding) != evidence["source_sha256"] or evidence["symbol"].encode() not in binding:
                 raise ReplayError(Reason.SOURCE)
             if evidence["class"] == "conformance_result":
+                if archive is None:
+                    raise ReplayError(Reason.SOURCE)
+                catalogue, observed, execution = archive
                 requirement = catalogue[item["requirement_id"].removeprefix("oidf:")]
                 modules = [name for name in observed if re.fullmatch(requirement["module_pattern"], name)]
                 if len(modules) != requirement["expected_module_count"] or evidence["symbol"] not in modules:
                     raise ReplayError(Reason.EXECUTION)
                 selector = "archive replay " + item["requirement_id"]
-                execution = oidf
                 current = {**provenance, "fixtures": [{
                     "repository": PRODUCER, "path": CAMPAIGN.as_posix(),
                     "sha256": sha256(read_bounded(producer / CAMPAIGN, MAX_INPUT_BYTES)),
@@ -305,7 +361,8 @@ def run(producer: Path, taxonomy: Path, ledger_path: Path, exports):
                 )
                 current = provenance
             emit(staged, relative_output, item, evidence, run_id, current, selector, execution)
-        if clean_revision(producer) != producer_revision or clean_revision(ROOT) != framework_revision:
+        if (clean_revision(producer) != producer_revision or clean_revision(ROOT) != framework_revision
+                or build_fixtures(producer, owner, config) != fixtures):
             raise ReplayError(Reason.SOURCE)
         staged.rename(ROOT / relative_output)
     return ROOT / relative_output
@@ -316,14 +373,24 @@ def main():
     parser.add_argument("--producer-root", type=Path, required=True)
     parser.add_argument("--taxonomy-root", type=Path, required=True)
     parser.add_argument("--ledger", type=Path, required=True)
-    parser.add_argument("--source", nargs=2, action="append", required=True, metavar=("PROFILE", "ZIP"))
+    parser.add_argument("--source", nargs=2, action="append", default=[], metavar=("PROFILE", "ZIP"))
+    parser.add_argument("--cargo-config", type=Path)
+    parser.add_argument("--identity-submission", action="store_true")
     args = parser.parse_args()
+    if args.identity_submission and (args.source or args.cargo_config is None):
+        parser.error("Identity submission requires a pinned Cargo configuration and uses native tests.")
+    if not args.identity_submission and not args.source:
+        parser.error("OpenID4VP replay requires the retained OIDF exports.")
     try:
-        output = run(args.producer_root.resolve(strict=True), args.taxonomy_root.resolve(strict=True), args.ledger, args.source)
+        output = run(
+            args.producer_root.resolve(strict=True), args.taxonomy_root.resolve(strict=True),
+            args.ledger, args.source, IDENTITY if args.identity_submission else PRODUCER,
+            args.cargo_config.resolve(strict=True) if args.cargo_config else None,
+        )
     except ReplayError as error:
         print(error, file=sys.stderr)
         return 65
-    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
         print(Reason.EXECUTION.value, file=sys.stderr)
         return 65
     print(output)
