@@ -1,0 +1,559 @@
+{
+  "$comment": "SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited\nSPDX-License-Identifier: MIT OR Apache-2.0\n",
+  "schema": "reallyme.identity.native_wallet_storage_replay.v1",
+  "scope": "Ordinary SQLite Wallet storage integration on the registered Identity source and an explicitly pinned local SSI sibling graph. Rust facade input tests and the reviewed in-memory read test cover their narrower boundaries.",
+  "taxonomy_revision": "9f860321358f6793f3cad07b583d0313eafcd3bb",
+  "producer_ledger_sha256": "2c80d706d7319738cf19497db789f0596a9920c9cbcefc8a32d7520a5aaba179",
+  "taxonomy_source_sha256": "4588a7aaec8e10c6478237f38929a1e03d929ca4475ad1e391a895ffd331510f",
+  "identity_revision": "3924b4162250677e6a4e3ece0e38f132589c172c",
+  "sibling_revisions": {
+    "platform": "94e17f9a4604ada92ea665963fe3d3b2bcdfd70a",
+    "rmdoc": "bb26e164eacd74c27dcdc8ad36008b88255c7089",
+    "ssi": "30a4466a5602e49402a038f66fe797c75badd7b0"
+  },
+  "local_lock_sha256": "ada1412ea8312cdd646c61becab243a90f32cb383e9ba12ee852fd0d09fcea28",
+  "rust_version": "1.100.1",
+  "source_bindings": [
+    {
+      "path": "Cargo.lock",
+      "source_sha256": "5c431deb2cb6059ab4a6b2392a945ab4a16bf7595aeda988f53917718ece095d"
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "source_sha256": "948ae0a5d1c2e3331f3d8e5a9e0b66f8ed7db75db44ae3722ada005cfbc346fb"
+    },
+    {
+      "path": "crates/runtime/Cargo.toml",
+      "source_sha256": "800710c3f1e4cc23955bdcb3d75c935b1b8fa51f6b143ace409e9400eafe0ff4"
+    },
+    {
+      "path": "crates/runtime/src/durable_wallet_import_tests.rs",
+      "source_sha256": "8b00a42602e19f16de39e207eec8bc2e9012f405ae422186027e39b23639fc88"
+    },
+    {
+      "path": "crates/runtime/src/durable_wallet_import_client_tests.rs",
+      "source_sha256": "7315879e53ee7e5d9f1e46edceede2397cb15398e09a02c41eebf77f901edf0d"
+    },
+    {
+      "path": "crates/runtime/src/durable_wallet_import_ffi_tests.rs",
+      "source_sha256": "2c1fed069ae41eaa7d9e854ca50c4d7a61e95fc675466c29caad63a1fc3a71b7"
+    },
+    {
+      "path": "crates/runtime/src/wallet_import_provider_turn_tests.rs",
+      "source_sha256": "55a87eef2ed8ab755758150c5e374a91da3fe8439cd9d451a5cc1c07eb21428c"
+    },
+    {
+      "path": "packages/ts/package-lock.json",
+      "source_sha256": "5f2ed1d42fa432e55fda8d96839748adbb76546ffac5289e058426fbeecab360"
+    },
+    {
+      "path": "Package.resolved",
+      "source_sha256": "e96adfac869c252d11d066a56525ea65522ebf8098525e52a78ee795b177c008"
+    }
+  ],
+  "artifacts": {
+    "ReallyMeCryptoFFI.framework/ReallyMeCryptoFFI": "6244e2a449afbaa13c9cd36232cd76ad48101fc9b135d8c489a9d86e0f4333bb",
+    "ReallyMeTests": "520a3fe1e95ab51d6760413992b7a894afc1b3805b00bf0803cb064e37e90a18",
+    "facade-tests": "0977b7ba755d9205b1600b8af4bc581efddd5e107964ec20206477fb8a48a34b",
+    "jvm/00.jar": "63820351cadfb0733422d9182d45342b954e47093484a30a44386c059f55e034",
+    "jvm/01.jar": "d9b7267579063efafcac36f6e4922c239f184c72ec49f7c3bc5410c8cac5c66f",
+    "jvm/03.jar": "ced8395724029cc4d305b83de1eba6f8d3abc7573aeff0784a5e2561d14252dd",
+    "jvm/04.jar": "9bbdc4024afb11d4f3d7e846e872116af0491746600b03dbb9dfac9ba000e4c0",
+    "jvm/06.jar": "4265195265ac47e76f0e5eef3085975a5db17b4c9ae575fd9ab5705a8091fed9",
+    "jvm/07.jar": "8f4f93d08cb37130ecb0bc69d376d7d27c36ff04ddb1bb27430b06caa9fa062e",
+    "jvm/08.jar": "f2ba8822909b4a036e402aecb81da9f900cca9b5da747d99e29220d4fbacc5d7",
+    "jvm/09.jar": "6d174b485a4077f5f913fbd4d2ec5ac4db24dfc59cf9c79f4f063736c31bb569",
+    "jvm/10.jar": "6163cdd7e635d01bf9f0329f9b4e7f67bb46454497c235e82d129fee470183a7",
+    "jvm/11.jar": "96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d",
+    "jvm/12.jar": "414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c",
+    "jvm/13.jar": "1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6",
+    "jvm/14.jar": "21ad7ad3a35beda16387979317be1833a72a71d812f9a66ee4b9a7bafb56334c",
+    "jvm/15.jar": "555d6cf20fa1710884dd01b86cc5785397ba73e21ada2d4b784f5f1a14dcafc4",
+    "jvm/16.jar": "a4774ae923c109544034aeae7c762cf017fbcdd1342403ba90e0921984b608c3",
+    "jvm/17.jar": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+    "jvm/18.jar": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a",
+    "jvm/19.jar": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b",
+    "libreallyme_identity_ffi.dylib": "502bf7d047dae9ef2c55c837609ac0a312addd94690af0df15e0388274c3860e",
+    "libreallyme_identity_jni.dylib": "23ccd5e3646dbe8390d46b829b71a4818914c1a368d0224bdd4109eaf985c74f",
+    "runtime-tests": "612491a90d5798d1019a9ca4bba4fa337cec5fecc53b9c8445e0d3db72f6f24f",
+    "swift-wallet-runner": "fd68c45851b7f888803ccc51992bc6ea37b0646fd199f15ddc1ebbbc2ff70fd6",
+    "wasm-node/reallyme_identity_wasm.js": "f2f893d69b3c72b721d15eb90935f2d99ced7693c6b23f63f8957ea10cc1db85",
+    "wasm-node/reallyme_identity_wasm_bg.wasm": "47adfa128f72f05abf0e19c958c311e6a047ab6bd5a0653e44ddd54bc4fe9007",
+    "wasm-web/reallyme_identity_wasm.js": "9391e6c3eeb5de7f16c8d0871bde0c7c6b0fb4dc735cda05bc301ad14acfe31e",
+    "wasm-web/reallyme_identity_wasm_bg.wasm": "47adfa128f72f05abf0e19c958c311e6a047ab6bd5a0653e44ddd54bc4fe9007"
+  },
+  "tools": {
+    "java": "00e1f85b58fbb7b9e28c78740288028fc3d5146fc2810b78fe4f1a3ed7765d98",
+    "swift_helper": "1b36f44b7daae6ee0775b91dec3e5f29e771b03107503564d0f438ee8ca5792e",
+    "chrome": "ba5c0957218608175ae9a97f6641b9ba6228cda4c32145e79b07a4a511ba3065",
+    "node": "266dec4dce3a6cdcf5cdc38722a00cf5ae6a12cc51068d2a227655bbb75751ec"
+  },
+  "build_trees": {
+    "packages/ts/dist": "e625b8e1a20eeb85bedfad071b2cb94f84e3e2d59f38766fc8bbaeca211a74ee",
+    "packages/ts/node_modules/@bufbuild/protobuf": "234f5b78122e59d2080479c39c4483637546b87c844992b64beb561ca071cb8a"
+  },
+  "cases": {
+    "conditional-store": {
+      "binary": "runtime-tests",
+      "selector": "verify_wallet_credential_import::tests::provider_turns::durable::curated_wallet_add_uses_the_embedded_conditional_store_and_replay"
+    },
+    "wrong-issuer": {
+      "binary": "runtime-tests",
+      "selector": "verify_wallet_credential_import::tests::provider_turns::durable::curated_wallet_store_rejects_a_substituted_signed_issuer"
+    },
+    "reopened-store": {
+      "binary": "runtime-tests",
+      "selector": "verify_wallet_credential_import::tests::provider_turns::durable::durable_import_is_visible_through_wallet_after_reopen_and_replays_exactly"
+    },
+    "verified-read": {
+      "binary": "runtime-tests",
+      "selector": "verify_wallet_credential_import::tests::inventory::embedded_rust_imports_and_reads_the_verified_credential_without_replaying_storage"
+    },
+    "read-boundary": {
+      "binary": "facade-tests",
+      "selector": "wallet_read_rejects_empty_and_oversized_requests_before_execution"
+    },
+    "import-boundary": {
+      "binary": "facade-tests",
+      "selector": "wallet_add_rejects_empty_identifiers_and_oversized_requests_before_execution"
+    },
+    "c-abi": {
+      "binary": "runtime-tests",
+      "selector": "verify_wallet_credential_import::tests::provider_turns::durable::ffi::c_abi_import_commits_only_while_the_sqlite_authorization_is_live",
+      "environment": {
+        "REALLYME_IDENTITY_FFI_LIBRARY_PATH": [
+          "libreallyme_identity_ffi.dylib"
+        ]
+      }
+    },
+    "kotlin": {
+      "binary": "runtime-tests",
+      "selector": "verify_wallet_credential_import::tests::provider_turns::durable::clients::actual_kotlin_wallet_add_obeys_commit_expiry_and_exact_replay",
+      "environment": {
+        "REALLYME_IDENTITY_JNI_LIBRARY_PATH": [
+          "libreallyme_identity_jni.dylib"
+        ],
+        "REALLYME_IDENTITY_TEST_JVM_CLASSPATH": [
+          "jvm/00.jar",
+          "jvm/01.jar",
+          "jvm/03.jar",
+          "jvm/04.jar",
+          "jvm/06.jar",
+          "jvm/07.jar",
+          "jvm/08.jar",
+          "jvm/09.jar",
+          "jvm/10.jar",
+          "jvm/11.jar",
+          "jvm/12.jar",
+          "jvm/13.jar",
+          "jvm/14.jar",
+          "jvm/15.jar",
+          "jvm/16.jar",
+          "jvm/17.jar",
+          "jvm/18.jar",
+          "jvm/19.jar"
+        ]
+      },
+      "uses_java": true
+    },
+    "swift": {
+      "binary": "runtime-tests",
+      "selector": "verify_wallet_credential_import::tests::provider_turns::durable::clients::actual_swift_wallet_add_obeys_commit_expiry_and_exact_replay",
+      "environment": {
+        "REALLYME_IDENTITY_TEST_SWIFT_RUNNER": [
+          "swift-wallet-runner"
+        ],
+        "REALLYME_IDENTITY_WALLET_FFI_LIBRARY": [
+          "libreallyme_identity_ffi.dylib"
+        ]
+      },
+      "uses_swift": true
+    },
+    "wasm-node": {
+      "binary": "runtime-tests",
+      "selector": "verify_wallet_credential_import::tests::provider_turns::durable::clients::actual_wasm_wallet_add_obeys_commit_expiry_and_exact_replay",
+      "environment": {
+        "REALLYME_IDENTITY_TEST_WASM_MODULE": [
+          "wasm-node/reallyme_identity_wasm.js"
+        ]
+      },
+      "uses_node": true
+    },
+    "wasm-browser": {
+      "binary": "runtime-tests",
+      "selector": "verify_wallet_credential_import::tests::provider_turns::durable::clients::browser_wallet_add_obeys_commit_expiry_and_exact_replay",
+      "environment": {
+        "REALLYME_IDENTITY_TEST_WASM_WEB_MODULE": [
+          "wasm-web/reallyme_identity_wasm.js"
+        ]
+      },
+      "uses_node": true,
+      "uses_browser": true
+    }
+  },
+  "observations": [
+    {
+      "assertion_id": "store.behavior_test",
+      "requirement_id": "command:identity.wallets.credentials.store",
+      "requirement_sha256": "afa908233e3a9c792a635f5ff193d99ee2aaca5ce4116d0bfe88b29b974e133a",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "case": "conditional-store",
+      "path": "crates/runtime/src/durable_wallet_import_tests.rs",
+      "symbol": "curated_wallet_add_uses_the_embedded_conditional_store_and_replay",
+      "source_sha256": "8b00a42602e19f16de39e207eec8bc2e9012f405ae422186027e39b23639fc88"
+    },
+    {
+      "assertion_id": "store.invalid_input_test",
+      "requirement_id": "command:identity.wallets.credentials.store",
+      "requirement_sha256": "afa908233e3a9c792a635f5ff193d99ee2aaca5ce4116d0bfe88b29b974e133a",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "case": "wrong-issuer",
+      "path": "crates/runtime/src/durable_wallet_import_tests.rs",
+      "symbol": "curated_wallet_store_rejects_a_substituted_signed_issuer",
+      "source_sha256": "8b00a42602e19f16de39e207eec8bc2e9012f405ae422186027e39b23639fc88"
+    },
+    {
+      "assertion_id": "store.round_trip_test",
+      "requirement_id": "command:identity.wallets.credentials.store",
+      "requirement_sha256": "afa908233e3a9c792a635f5ff193d99ee2aaca5ce4116d0bfe88b29b974e133a",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "case": "reopened-store",
+      "path": "crates/runtime/src/durable_wallet_import_tests.rs",
+      "symbol": "durable_import_is_visible_through_wallet_after_reopen_and_replays_exactly",
+      "source_sha256": "8b00a42602e19f16de39e207eec8bc2e9012f405ae422186027e39b23639fc88"
+    },
+    {
+      "assertion_id": "rust-store.behavior_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:rust",
+      "requirement_sha256": "d55e1a6cd879ef4bba425de36763ec46814dfc00b073e64ef9307eefd32a9ed5",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "case": "conditional-store",
+      "path": "crates/runtime/src/durable_wallet_import_tests.rs",
+      "symbol": "curated_wallet_add_uses_the_embedded_conditional_store_and_replay",
+      "source_sha256": "8b00a42602e19f16de39e207eec8bc2e9012f405ae422186027e39b23639fc88"
+    },
+    {
+      "assertion_id": "rust-store.invalid_input_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:rust",
+      "requirement_sha256": "d55e1a6cd879ef4bba425de36763ec46814dfc00b073e64ef9307eefd32a9ed5",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "case": "wrong-issuer",
+      "path": "crates/runtime/src/durable_wallet_import_tests.rs",
+      "symbol": "curated_wallet_store_rejects_a_substituted_signed_issuer",
+      "source_sha256": "8b00a42602e19f16de39e207eec8bc2e9012f405ae422186027e39b23639fc88"
+    },
+    {
+      "assertion_id": "rust-store.round_trip_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:rust",
+      "requirement_sha256": "d55e1a6cd879ef4bba425de36763ec46814dfc00b073e64ef9307eefd32a9ed5",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "case": "reopened-store",
+      "path": "crates/runtime/src/durable_wallet_import_tests.rs",
+      "symbol": "durable_import_is_visible_through_wallet_after_reopen_and_replays_exactly",
+      "source_sha256": "8b00a42602e19f16de39e207eec8bc2e9012f405ae422186027e39b23639fc88"
+    },
+    {
+      "assertion_id": "get.behavior_test",
+      "requirement_id": "command:identity.wallets.credentials.get",
+      "requirement_sha256": "a1175e2507bd8ae49c5de2b690b6ea728c4a679e1b675db29ca559f8cf4af8b0",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "case": "verified-read",
+      "path": "crates/runtime/src/wallet_import_inventory_tests.rs",
+      "symbol": "embedded_rust_imports_and_reads_the_verified_credential_without_replaying_storage",
+      "source_sha256": "d69e75b86e05fa2a149437f7d71773e1795b9c143aeed59d079ec162a37aac8d"
+    },
+    {
+      "assertion_id": "get.invalid_input_test",
+      "requirement_id": "command:identity.wallets.credentials.get",
+      "requirement_sha256": "a1175e2507bd8ae49c5de2b690b6ea728c4a679e1b675db29ca559f8cf4af8b0",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "case": "read-boundary",
+      "path": "crates/identity/tests/wallet_facade_tests.rs",
+      "symbol": "wallet_read_rejects_empty_and_oversized_requests_before_execution",
+      "source_sha256": "e0a5887fe00c712185cabb393fb2fdf035900ad3419c6911ab7483b731d2d2a4"
+    },
+    {
+      "assertion_id": "get.round_trip_test",
+      "requirement_id": "command:identity.wallets.credentials.get",
+      "requirement_sha256": "a1175e2507bd8ae49c5de2b690b6ea728c4a679e1b675db29ca559f8cf4af8b0",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "case": "conditional-store",
+      "path": "crates/runtime/src/durable_wallet_import_tests.rs",
+      "symbol": "curated_wallet_add_uses_the_embedded_conditional_store_and_replay",
+      "source_sha256": "8b00a42602e19f16de39e207eec8bc2e9012f405ae422186027e39b23639fc88"
+    },
+    {
+      "assertion_id": "import.behavior_test",
+      "requirement_id": "command:identity.wallets.import",
+      "requirement_sha256": "d66fbe0ff27eaff32cc1325af8f387f7cba2f43ba1e78ce74b5245aab7ea1a77",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "case": "conditional-store",
+      "path": "crates/runtime/src/durable_wallet_import_tests.rs",
+      "symbol": "curated_wallet_add_uses_the_embedded_conditional_store_and_replay",
+      "source_sha256": "8b00a42602e19f16de39e207eec8bc2e9012f405ae422186027e39b23639fc88"
+    },
+    {
+      "assertion_id": "import.invalid_input_test",
+      "requirement_id": "command:identity.wallets.import",
+      "requirement_sha256": "d66fbe0ff27eaff32cc1325af8f387f7cba2f43ba1e78ce74b5245aab7ea1a77",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "case": "import-boundary",
+      "path": "crates/identity/tests/wallet_facade_tests.rs",
+      "symbol": "wallet_add_rejects_empty_identifiers_and_oversized_requests_before_execution",
+      "source_sha256": "e0a5887fe00c712185cabb393fb2fdf035900ad3419c6911ab7483b731d2d2a4"
+    },
+    {
+      "assertion_id": "import.round_trip_test",
+      "requirement_id": "command:identity.wallets.import",
+      "requirement_sha256": "d66fbe0ff27eaff32cc1325af8f387f7cba2f43ba1e78ce74b5245aab7ea1a77",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "case": "reopened-store",
+      "path": "crates/runtime/src/durable_wallet_import_tests.rs",
+      "symbol": "durable_import_is_visible_through_wallet_after_reopen_and_replays_exactly",
+      "source_sha256": "8b00a42602e19f16de39e207eec8bc2e9012f405ae422186027e39b23639fc88"
+    },
+    {
+      "assertion_id": "ffi-store.behavior_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:ffi",
+      "requirement_sha256": "2b0dc848b9af2cbf3a357fa4e0ff2e2f04e2b16872a7858d69c629f28b968a24",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "case": "c-abi",
+      "path": "crates/runtime/src/durable_wallet_import_ffi_tests.rs",
+      "symbol": "c_abi_import_commits_only_while_the_sqlite_authorization_is_live",
+      "source_sha256": "2c1fed069ae41eaa7d9e854ca50c4d7a61e95fc675466c29caad63a1fc3a71b7"
+    },
+    {
+      "assertion_id": "ffi-store.invalid_input_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:ffi",
+      "requirement_sha256": "2b0dc848b9af2cbf3a357fa4e0ff2e2f04e2b16872a7858d69c629f28b968a24",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "case": "c-abi",
+      "path": "crates/runtime/src/durable_wallet_import_ffi_tests.rs",
+      "symbol": "Some(&runtime_error_envelope(RuntimeErrorReason::CredentialStoreRejected).into())",
+      "source_sha256": "2c1fed069ae41eaa7d9e854ca50c4d7a61e95fc675466c29caad63a1fc3a71b7"
+    },
+    {
+      "assertion_id": "ffi-store.round_trip_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:ffi",
+      "requirement_sha256": "2b0dc848b9af2cbf3a357fa4e0ff2e2f04e2b16872a7858d69c629f28b968a24",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "case": "c-abi",
+      "path": "crates/runtime/src/durable_wallet_import_ffi_tests.rs",
+      "symbol": "assert_eq!(replay.get(..second), Some(response));",
+      "source_sha256": "2c1fed069ae41eaa7d9e854ca50c4d7a61e95fc675466c29caad63a1fc3a71b7"
+    },
+    {
+      "assertion_id": "jni-store.behavior_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:jni",
+      "requirement_sha256": "c394b69094e3072b5117db100eaa3ef4ced6aca3074c76442cf22918757fedc1",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "case": "kotlin",
+      "path": "packages/kotlin/src/test/kotlin/me/really/identity/jni/WalletStoreFixture.kt",
+      "symbol": "val first = wallet.add(credential, key)",
+      "source_sha256": "d4e36deb708383d53bcfb70d2833402f476a64f6584e792c2deff6dce31ace01"
+    },
+    {
+      "assertion_id": "jni-store.invalid_input_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:jni",
+      "requirement_sha256": "c394b69094e3072b5117db100eaa3ef4ced6aca3074c76442cf22918757fedc1",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "case": "kotlin",
+      "path": "packages/kotlin/src/test/kotlin/me/really/identity/jni/WalletStoreFixture.kt",
+      "symbol": "\"error\" -> check(first.hasError())",
+      "source_sha256": "d4e36deb708383d53bcfb70d2833402f476a64f6584e792c2deff6dce31ace01"
+    },
+    {
+      "assertion_id": "jni-store.round_trip_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:jni",
+      "requirement_sha256": "c394b69094e3072b5117db100eaa3ef4ced6aca3074c76442cf22918757fedc1",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "case": "kotlin",
+      "path": "packages/kotlin/src/test/kotlin/me/really/identity/jni/WalletStoreFixture.kt",
+      "symbol": "Exact retries must replay the original Wallet outcome",
+      "source_sha256": "d4e36deb708383d53bcfb70d2833402f476a64f6584e792c2deff6dce31ace01"
+    },
+    {
+      "assertion_id": "kotlin-store.behavior_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:kotlin",
+      "requirement_sha256": "41f61fc405e79d91a78b09fcd9727c90b1f6bde57e2967c8f27e47dfafef0547",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "case": "kotlin",
+      "path": "packages/kotlin/src/test/kotlin/me/really/identity/jni/WalletStoreFixture.kt",
+      "symbol": "val first = wallet.add(credential, key)",
+      "source_sha256": "d4e36deb708383d53bcfb70d2833402f476a64f6584e792c2deff6dce31ace01"
+    },
+    {
+      "assertion_id": "kotlin-store.invalid_input_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:kotlin",
+      "requirement_sha256": "41f61fc405e79d91a78b09fcd9727c90b1f6bde57e2967c8f27e47dfafef0547",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "case": "kotlin",
+      "path": "packages/kotlin/src/test/kotlin/me/really/identity/jni/WalletStoreFixture.kt",
+      "symbol": "\"error\" -> check(first.hasError())",
+      "source_sha256": "d4e36deb708383d53bcfb70d2833402f476a64f6584e792c2deff6dce31ace01"
+    },
+    {
+      "assertion_id": "kotlin-store.round_trip_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:kotlin",
+      "requirement_sha256": "41f61fc405e79d91a78b09fcd9727c90b1f6bde57e2967c8f27e47dfafef0547",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "case": "kotlin",
+      "path": "packages/kotlin/src/test/kotlin/me/really/identity/jni/WalletStoreFixture.kt",
+      "symbol": "Exact retries must replay the original Wallet outcome",
+      "source_sha256": "d4e36deb708383d53bcfb70d2833402f476a64f6584e792c2deff6dce31ace01"
+    },
+    {
+      "assertion_id": "swift-store.behavior_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:swift",
+      "requirement_sha256": "0fd3444b74f8b0cb0fee55535ea5519764763d5730832a06c9d9935860b636cb",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "case": "swift",
+      "path": "packages/swift/Tests/ReallyMeTests/WalletImportCAbiTests.swift",
+      "symbol": "signedWalletAddUsesCAbiAndTheConditionalStore",
+      "source_sha256": "9e205c0f1bcbf5ab39e4ffb1b4ee415ae9cc7d7e53c8aac4705aa3f1780a3ff3"
+    },
+    {
+      "assertion_id": "swift-store.invalid_input_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:swift",
+      "requirement_sha256": "0fd3444b74f8b0cb0fee55535ea5519764763d5730832a06c9d9935860b636cb",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "case": "swift",
+      "path": "packages/swift/Tests/ReallyMeTests/WalletImportCAbiTests.swift",
+      "symbol": "case (\"error\", .error?):",
+      "source_sha256": "9e205c0f1bcbf5ab39e4ffb1b4ee415ae9cc7d7e53c8aac4705aa3f1780a3ff3"
+    },
+    {
+      "assertion_id": "swift-store.round_trip_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:swift",
+      "requirement_sha256": "0fd3444b74f8b0cb0fee55535ea5519764763d5730832a06c9d9935860b636cb",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "case": "swift",
+      "path": "packages/swift/Tests/ReallyMeTests/WalletImportCAbiTests.swift",
+      "symbol": "#expect(retry == imported)",
+      "source_sha256": "9e205c0f1bcbf5ab39e4ffb1b4ee415ae9cc7d7e53c8aac4705aa3f1780a3ff3"
+    },
+    {
+      "assertion_id": "typescript-node-store.behavior_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:typescript_node",
+      "requirement_sha256": "eb88df9ff9e9facfdfcc21c373d8e46a1ecf2300533638aed476f3bd3b7c729e",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "case": "wasm-node",
+      "path": "packages/ts/test/wallet-import-wasm-fixture.mjs",
+      "symbol": "async function exerciseWalletImport(",
+      "source_sha256": "671d34f825927fa830619d232feb391f8479d25a76c130723d34c40b984c88f5"
+    },
+    {
+      "assertion_id": "typescript-node-store.invalid_input_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:typescript_node",
+      "requirement_sha256": "eb88df9ff9e9facfdfcc21c373d8e46a1ecf2300533638aed476f3bd3b7c729e",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "case": "wasm-node",
+      "path": "packages/ts/test/wallet-import-wasm-fixture.mjs",
+      "symbol": "first.data.outcome.case === expected",
+      "source_sha256": "671d34f825927fa830619d232feb391f8479d25a76c130723d34c40b984c88f5"
+    },
+    {
+      "assertion_id": "typescript-node-store.round_trip_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:typescript_node",
+      "requirement_sha256": "eb88df9ff9e9facfdfcc21c373d8e46a1ecf2300533638aed476f3bd3b7c729e",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "case": "wasm-node",
+      "path": "packages/ts/test/wallet-import-wasm-fixture.mjs",
+      "symbol": "Replay must match the original Wallet outcome",
+      "source_sha256": "671d34f825927fa830619d232feb391f8479d25a76c130723d34c40b984c88f5"
+    },
+    {
+      "assertion_id": "wasm-store.behavior_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:wasm",
+      "requirement_sha256": "8ab5a73391a707bd6e8ac95292205899f2142aa15ad8747bdba097265d1a3ab6",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "case": "wasm-node",
+      "path": "packages/ts/test/wallet-import-wasm-fixture.mjs",
+      "symbol": "async function exerciseWalletImport(",
+      "source_sha256": "671d34f825927fa830619d232feb391f8479d25a76c130723d34c40b984c88f5"
+    },
+    {
+      "assertion_id": "wasm-store.invalid_input_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:wasm",
+      "requirement_sha256": "8ab5a73391a707bd6e8ac95292205899f2142aa15ad8747bdba097265d1a3ab6",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "case": "wasm-node",
+      "path": "packages/ts/test/wallet-import-wasm-fixture.mjs",
+      "symbol": "first.data.outcome.case === expected",
+      "source_sha256": "671d34f825927fa830619d232feb391f8479d25a76c130723d34c40b984c88f5"
+    },
+    {
+      "assertion_id": "wasm-store.round_trip_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:wasm",
+      "requirement_sha256": "8ab5a73391a707bd6e8ac95292205899f2142aa15ad8747bdba097265d1a3ab6",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "case": "wasm-node",
+      "path": "packages/ts/test/wallet-import-wasm-fixture.mjs",
+      "symbol": "Replay must match the original Wallet outcome",
+      "source_sha256": "671d34f825927fa830619d232feb391f8479d25a76c130723d34c40b984c88f5"
+    },
+    {
+      "assertion_id": "typescript-browser-store.behavior_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:typescript_browser",
+      "requirement_sha256": "177a56ca029555f7c673abf69e8e2e784239347394b50c2ce9faf5a7c9244beb",
+      "evidence_class": "behavior_test",
+      "case_kind": "positive",
+      "case": "wasm-browser",
+      "path": "packages/ts/test/wallet-import-wasm-fixture.mjs",
+      "symbol": "async function exerciseWalletImport(",
+      "source_sha256": "671d34f825927fa830619d232feb391f8479d25a76c130723d34c40b984c88f5"
+    },
+    {
+      "assertion_id": "typescript-browser-store.invalid_input_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:typescript_browser",
+      "requirement_sha256": "177a56ca029555f7c673abf69e8e2e784239347394b50c2ce9faf5a7c9244beb",
+      "evidence_class": "invalid_input_test",
+      "case_kind": "invalid_input",
+      "case": "wasm-browser",
+      "path": "packages/ts/test/wallet-import-wasm-fixture.mjs",
+      "symbol": "first.data.outcome.case === expected",
+      "source_sha256": "671d34f825927fa830619d232feb391f8479d25a76c130723d34c40b984c88f5"
+    },
+    {
+      "assertion_id": "typescript-browser-store.round_trip_test",
+      "requirement_id": "command-surface:identity.wallets.credentials.store:typescript_browser",
+      "requirement_sha256": "177a56ca029555f7c673abf69e8e2e784239347394b50c2ce9faf5a7c9244beb",
+      "evidence_class": "round_trip_test",
+      "case_kind": "round_trip",
+      "case": "wasm-browser",
+      "path": "packages/ts/test/wallet-import-wasm-fixture.mjs",
+      "symbol": "Replay must match the original Wallet outcome",
+      "source_sha256": "671d34f825927fa830619d232feb391f8479d25a76c130723d34c40b984c88f5"
+    }
+  ]
+}
