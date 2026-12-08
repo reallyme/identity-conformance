@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
-"""Replay the scoped Rust verifier Request Object tests in process."""
+"""Replay the scoped Rust OpenID4VP Request Object tests in process."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ import sys
 import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import NamedTuple
 
 from run_native_credential_request import (
     MAX_INPUT_BYTES, MAX_LOG_BYTES, NOTICE, PRODUCER, ROOT, RUNNER,
@@ -22,22 +23,53 @@ from run_native_credential_request import (
 )
 
 
-PLAN_PATH = Path("plans/oidf/native-verifier-request-replay.json")
-RESULTS_PATH = Path("results/local/native-verifier-request")
 SELECTOR_TIMEOUT_SECONDS = 25
 
 
-def run(identity_root: Path, binary: Path) -> Path:
+class ReplayProfile(NamedTuple):
+    plan_path: Path
+    results_path: Path
+    schema: str
+    command_id: str
+
+
+PROFILES = {
+    "verifier": ReplayProfile(
+        Path("plans/oidf/native-verifier-request-replay.json"),
+        Path("results/local/native-verifier-request"),
+        "reallyme.identity.native_verifier_request_replay.v1",
+        "native-verifier-request-replay",
+    ),
+    "wallet-browser": ReplayProfile(
+        Path("plans/oidf/native-wallet-browser-request-replay.json"),
+        Path("results/local/native-wallet-browser-request"),
+        "reallyme.identity.native_wallet_browser_request_replay.v1",
+        "native-wallet-browser-request-replay",
+    ),
+}
+
+
+def run(identity_root: Path, binary: Path, profile: ReplayProfile = PROFILES["verifier"]) -> Path:
     if (sys.platform, platform.machine()) != ("darwin", "arm64"):
         raise ReplayError(Reason.ENVIRONMENT)
     framework_revision = clean_revision(ROOT)
     identity_root = identity_root.resolve(strict=True)
-    plan_body = read_bounded(ROOT / PLAN_PATH, MAX_LOG_BYTES)
+    plan_body = read_bounded(ROOT / profile.plan_path, MAX_LOG_BYTES)
     plan = json.loads(plan_body)
-    if plan["schema"] != "reallyme.identity.native_verifier_request_replay.v1":
+    if plan["schema"] != profile.schema:
         raise ReplayError(Reason.INPUT)
     if clean_revision(identity_root) != plan["identity_revision"]:
         raise ReplayError(Reason.SOURCE)
+
+    fixture_bindings = [{
+        "repository": RUNNER, "path": profile.plan_path.as_posix(), "sha256": sha256(plan_body),
+    }]
+    for fixture in plan.get("embedded_fixtures", []):
+        if sha256(read_bounded(identity_root / fixture["path"], MAX_LOG_BYTES)) != fixture["sha256"]:
+            raise ReplayError(Reason.SOURCE)
+        fixture_bindings.append({
+            "repository": PRODUCER, "path": fixture["path"], "sha256": fixture["sha256"],
+        })
 
     selectors: dict[str, dict[str, str]] = {}
     for check in plan["observations"]:
@@ -77,16 +109,16 @@ def run(identity_root: Path, binary: Path) -> Path:
         "identity_revision"
     ]:
         raise ReplayError(Reason.SOURCE)
-    parent = ROOT / RESULTS_PATH
+    parent = ROOT / profile.results_path
     if parent.resolve() != parent or subprocess.run(
-        ["/usr/bin/git", "-C", ROOT, "check-ignore", "--quiet", "--", RESULTS_PATH],
+        ["/usr/bin/git", "-C", ROOT, "check-ignore", "--quiet", "--", profile.results_path],
         check=False, timeout=15,
     ).returncode != 0:
         raise ReplayError(Reason.OUTPUT)
     parent.mkdir(parents=True, exist_ok=True)
 
     run_id = secrets.token_hex(8)
-    relative_output = RESULTS_PATH / run_id
+    relative_output = profile.results_path / run_id
     output = ROOT / relative_output
     with tempfile.TemporaryDirectory(prefix=".write-", dir=parent) as temporary_output:
         staged = Path(temporary_output) / "batch"
@@ -94,8 +126,8 @@ def run(identity_root: Path, binary: Path) -> Path:
         (staged / "observations").mkdir()
         for check in plan["observations"]:
             command = check["requirement_id"].rsplit(".", 1)[-1]
-            assertion = f"{command}.{check['evidence_class']}"
-            observation_id = f"native-verifier-request-{run_id}-{assertion}"
+            assertion = check.get("assertion_id", f"{command}.{check['evidence_class']}")
+            observation_id = f"{profile.command_id.removesuffix('-replay')}-{run_id}-{assertion}"
             requirement = {
                 "observation_id": observation_id,
                 "requirement_id": check["requirement_id"],
@@ -123,8 +155,8 @@ def run(identity_root: Path, binary: Path) -> Path:
                 "runner": {
                     "repository": RUNNER, "source_revision": framework_revision,
                     "release_version": (ROOT / "VERSION").read_text(encoding="ascii").strip(),
-                    "command_id": "native-verifier-request-replay",
-                    "command_manifest_path": PLAN_PATH.as_posix(),
+                    "command_id": profile.command_id,
+                    "command_manifest_path": profile.plan_path.as_posix(),
                     "command_manifest_sha256": sha256(plan_body),
                 },
                 "test": {
@@ -132,9 +164,7 @@ def run(identity_root: Path, binary: Path) -> Path:
                     "selector": f"--exact {check['selector']}",
                     "source_sha256": check["source_sha256"], "assertion_ids": [assertion],
                 },
-                "fixtures": [{
-                    "repository": RUNNER, "path": PLAN_PATH.as_posix(), "sha256": sha256(plan_body),
-                }],
+                "fixtures": fixture_bindings,
                 "environment": {
                     "platform": "macos", "architecture": "aarch64",
                     "toolchains": [{"name": "rust", "version": plan["rust_version"]}],
@@ -154,10 +184,11 @@ def run(identity_root: Path, binary: Path) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--identity-root", required=True, type=Path)
-    parser.add_argument("--verifier-test", required=True, type=Path)
+    parser.add_argument("--verifier-test", "--test-binary", dest="test_binary", required=True, type=Path)
+    parser.add_argument("--profile", choices=PROFILES, default="verifier")
     args = parser.parse_args()
     try:
-        output = run(args.identity_root, args.verifier_test)
+        output = run(args.identity_root, args.test_binary, PROFILES[args.profile])
     except ReplayError as error:
         print(error, file=sys.stderr)
         return 65
