@@ -36,6 +36,10 @@ MAX_LOG_BYTES = 128 * 1024
 RUN_TIMEOUT_SECONDS = 90
 SHA256 = re.compile(r"[0-9a-f]{64}")
 GIT_REVISION = re.compile(r"[0-9a-f]{40}")
+NOTICE = (
+    "SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited\n"
+    "SPDX-License-Identifier: MIT OR Apache-2.0"
+)
 
 
 class Reason(str, Enum):
@@ -172,6 +176,8 @@ def run(arguments: argparse.Namespace) -> Path:
     issuer_root = arguments.issuer_root.resolve(strict=True)
     plan_body = read_bounded(ROOT / PLAN_PATH, MAX_LOG_BYTES)
     plan = json.loads(plan_body)
+    if plan["schema"] != "reallyme.identity.native_credential_request_replay.v1":
+        raise ReplayError(Reason.INPUT)
     if clean_revision(identity_root) != plan["identity_revision"] or clean_revision(
         issuer_root
     ) != plan["issuer_revision"]:
@@ -215,13 +221,13 @@ def run(arguments: argparse.Namespace) -> Path:
         raise ReplayError(Reason.SOURCE)
 
     parent = ROOT / RESULTS_PATH
-    parent.mkdir(parents=True, exist_ok=True)
     if parent.resolve() != parent or subprocess.run(
         ["/usr/bin/git", "-C", ROOT, "check-ignore", "--quiet", "--", RESULTS_PATH],
         check=False,
         timeout=15,
     ).returncode != 0:
         raise ReplayError(Reason.OUTPUT)
+    parent.mkdir(parents=True, exist_ok=True)
 
     run_id = secrets.token_hex(8)
     relative_output = RESULTS_PATH / run_id
@@ -234,9 +240,14 @@ def run(arguments: argparse.Namespace) -> Path:
             "issuer_revision": plan["issuer_revision"],
             "input_sha256": plan["inputs"],
             "case_log_sha256": log_digests,
+            "assertion_cases": {
+                check["assertion_id"]: check["case"] for check in plan["observations"]
+            },
         })
         for check in plan["observations"]:
             assertion = check["assertion_id"]
+            if check["case"] not in log_digests:
+                raise ReplayError(Reason.INPUT)
             observation_id = f"native-credential-request-{run_id}-{assertion}"
             requirement = {
                 "observation_id": observation_id,
@@ -245,6 +256,7 @@ def run(arguments: argparse.Namespace) -> Path:
             }
             result_filename = f"{assertion}-result.json"
             result_hash = write_json(staged / result_filename, {
+                "$comment": NOTICE,
                 "schema": "reallyme.identity.conformance_execution_result.v1",
                 **requirement,
                 "status": "passed",
@@ -255,6 +267,7 @@ def run(arguments: argparse.Namespace) -> Path:
             })
             identity = {"repository": PRODUCER, "source_revision": plan["identity_revision"]}
             write_json(staged / "observations" / f"{observation_id}.json", {
+                "$comment": NOTICE,
                 "schema": "reallyme.identity.conformance_execution_observation.v1",
                 **requirement,
                 "taxonomy_source_sha256": plan["taxonomy_source_sha256"],
