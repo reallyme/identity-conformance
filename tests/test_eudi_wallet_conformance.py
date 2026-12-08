@@ -416,6 +416,15 @@ class EudiWalletConformanceTests(unittest.TestCase):
         with self.assertRaises(RESULT.runner.EudiWalletRunnerError):
             RESULT.verify_result(changed)
 
+    def test_result_accepts_shared_ci_but_keeps_fuzz_independent(self) -> None:
+        result = valid_result()
+        evidence = result["package_evidence"]
+        evidence["rust_ci_run_id"] = evidence["protobuf_ci_run_id"]
+        RESULT.verify_result(result)
+        evidence["fuzz_run_id"] = evidence["protobuf_ci_run_id"]
+        with self.assertRaises(RESULT.runner.EudiWalletRunnerError):
+            RESULT.verify_result(result)
+
     def test_result_rejects_incomplete_package_evidence(self) -> None:
         changed = valid_result()
         changed["package_evidence"]["evidence_count"] = 6
@@ -496,22 +505,89 @@ class EudiWalletConformanceTests(unittest.TestCase):
                 {executable: identity},
                 {},
             ),
-            [
-                f"{identity}|issuance::accepts_valid_offer",
-                f"{identity}|presentation::rejects_bad_nonce",
-            ],
+            RUNNER.TestInventory(
+                tests=[
+                    f"{identity}|issuance::accepts_valid_offer",
+                    f"{identity}|presentation::rejects_bad_nonce",
+                ],
+                suite_sizes={identity: 2},
+            ),
         )
 
-    def test_execution_counts_require_real_test_summaries(self) -> None:
+    def test_workspace_counts_only_the_parent_summary_of_each_cargo_suite(self) -> None:
+        executable = Path("/bin/sh").resolve(strict=True)
+        identity = "reallyme-wallet@1.0.0|lib|wallet"
+        doctest_identity = f"{identity}|doc"
+        output = (
+            f"     Running unittests src/lib.rs ({executable})\n"
+            "test result: ok. 1 passed; 0 failed; 0 ignored; "
+            "0 measured; 103 filtered out; finished in 0.01s\n"
+            "test result: ok. 4 passed; 0 failed; 0 ignored; "
+            "0 measured; 0 filtered out; finished in 0.01s\n"
+            "   Doc-tests wallet\n"
+            "test result: ok. 0 passed; 0 failed; 0 ignored; "
+            "0 measured; 0 filtered out; finished in 0.01s\n"
+        ).encode()
         self.assertEqual(
             RUNNER.test_execution_counts(
+                Path("/"),
+                RUNNER.CommandOutput(0, output),
+                RUNNER.TestInventory([], {identity: 4, doctest_identity: 0}),
+                {executable: identity},
+                {"wallet": doctest_identity},
+            ),
+            (4, 0, 0, 0, 0),
+        )
+
+    def test_workspace_rejects_results_unbound_to_the_discovered_suites(self) -> None:
+        executable = Path("/bin/sh").resolve(strict=True)
+        identity = "reallyme-wallet@1.0.0|lib|wallet"
+        doctest_identity = f"{identity}|doc"
+        marker = f"     Running unittests src/lib.rs ({executable})\n"
+        summary = (
+            "test result: ok. {passed} passed; 0 failed; 0 ignored; "
+            "0 measured; 0 filtered out; finished in 0.01s\n"
+        )
+        doc_marker = "   Doc-tests wallet\n"
+        for scenario, output in {
+            "summary before any Cargo suite": summary.format(passed=4),
+            "omitted zero-test suite": marker + summary.format(passed=4),
+            "duplicate suite": (
+                marker + marker + summary.format(passed=4)
+                + doc_marker + summary.format(passed=0)
+            ),
+            "missing suite summary": marker + doc_marker + summary.format(passed=0),
+            "suite counts exchanged": (
+                marker + summary.format(passed=0)
+                + doc_marker + summary.format(passed=4)
+            ),
+        }.items():
+            with self.subTest(scenario=scenario):
+                with self.assertRaises(RUNNER.EudiWalletRunnerError) as caught:
+                    RUNNER.test_execution_counts(
+                        Path("/"),
+                        RUNNER.CommandOutput(0, output.encode()),
+                        RUNNER.TestInventory([], {identity: 4, doctest_identity: 0}),
+                        {executable: identity},
+                        {"wallet": doctest_identity},
+                    )
+                self.assertIs(
+                    caught.exception.reason,
+                    RUNNER.EudiWalletRunnerErrorReason.CARGO_TEST_RESULTS_INVALID,
+                )
+
+    def test_probe_counts_the_terminal_summary_from_its_single_suite(self) -> None:
+        self.assertEqual(
+            RUNNER.probe_execution_counts(
+                b"test result: ok. 1 passed; 0 failed; 0 ignored; "
+                b"0 measured; 3 filtered out; finished in 0.01s\n"
                 b"test result: ok. 4 passed; 0 failed; 0 ignored; "
                 b"0 measured; 0 filtered out; finished in 0.01s\n"
-                b"test result: ok. 3 passed; 0 failed; 0 ignored; "
-                b"0 measured; 0 filtered out; finished in 0.01s\n"
             ),
-            (7, 0, 0, 0, 0),
+            (4, 0, 0, 0, 0),
         )
+        with self.assertRaises(RUNNER.EudiWalletRunnerError):
+            RUNNER.probe_execution_counts(b"")
 
     def test_command_capture_stops_oversized_output(self) -> None:
         command = (

@@ -106,6 +106,40 @@ PREREQUISITE_POLICIES: dict[
     ),
 }
 
+SHARED_CI_PATH = ".github/workflows/ci.yml"
+SHARED_CI_EVENTS = frozenset({"push", "workflow_dispatch"})
+SHARED_CI_JOBS: dict[str, tuple[str, ...]] = {
+    "Required CI": ("Verify planned checks",),
+    "proto / schema and native guarded generation": (
+        "Validate schema and locked sources",
+        "Check native generated protobuf freshness",
+    ),
+    "proto / Record verified source": ("Require successful verification",),
+    "code / published crates on Rust 1.100": (
+        "Check published crates at the declared MSRV",
+    ),
+    "code / fmt, lint, test, documentation, dependency policy": (
+        "Format",
+        "Check all features with warnings denied",
+        "Clippy",
+        "Test native lane",
+        "Test on the release toolchain",
+        "Build documentation",
+        "Check wasm32 lane",
+        "Check every intended Rust package surface",
+        "Check shared release readiness policy",
+        "Check locked dependencies",
+        "Dependency duplicate policy",
+        "Fuzz dependency policy",
+        "Security advisory audit",
+    ),
+    "code / Inspect and test normalized crate archives": (
+        "Inspect and test normalized crate archives",
+    ),
+    "code / Public API semver": ("Check public crate versions against crates.io",),
+    "code / Record verified source": ("Require successful verification",),
+}
+
 
 class WalletPreflightErrorReason(Enum):
     INVALID_INPUT = "invalid_input"
@@ -185,14 +219,12 @@ def result_identity(
         raise WalletPreflightError(
             WalletPreflightErrorReason.RESULT_MISMATCH
         ) from error
-    if len(
-        {
-            identity.preflight_run_id,
-            identity.fuzz_run_id,
-            identity.protobuf_ci_run_id,
-            identity.rust_ci_run_id,
-        }
-    ) != 4:
+    if not wallet_package_bundle.valid_prerequisite_run_ids(
+        identity.preflight_run_id,
+        identity.fuzz_run_id,
+        identity.protobuf_ci_run_id,
+        identity.rust_ci_run_id,
+    ):
         raise WalletPreflightError(WalletPreflightErrorReason.RESULT_MISMATCH)
     if target.get("preflight_run_id") != identity.preflight_run_id:
         raise WalletPreflightError(WalletPreflightErrorReason.RESULT_MISMATCH)
@@ -424,9 +456,35 @@ def verify(
         raise WalletPreflightError(
             WalletPreflightErrorReason.PREREQUISITE_MISMATCH
         )
+    shared_ci = identity.protobuf_ci_run_id == identity.rust_ci_run_id
+    if shared_ci:
+        ci_run = prerequisite_runs["protobuf_ci"]
+        ci_jobs = prerequisite_jobs["protobuf_ci"]
+        # Check one complete snapshot of the dispatcher's jobs so the two
+        # lanes cannot be supported by inconsistent records for the same run.
+        if (
+            ci_run != prerequisite_runs["rust_ci"]
+            or ci_jobs != prerequisite_jobs["rust_ci"]
+        ):
+            raise WalletPreflightError(
+                WalletPreflightErrorReason.PREREQUISITE_MISMATCH
+            )
+        verify_prerequisite_run(
+            ci_run,
+            expected_commit,
+            identity.protobuf_ci_run_id,
+            SHARED_CI_PATH,
+            SHARED_CI_EVENTS,
+        )
+        verify_prerequisite_jobs(
+            ci_jobs, expected_commit, identity.protobuf_ci_run_id, SHARED_CI_JOBS,
+        )
+
     for prerequisite_id, (workflow_path, expected_events, required_jobs) in (
         PREREQUISITE_POLICIES.items()
     ):
+        if shared_ci and prerequisite_id != "fuzz":
+            continue
         expected_run_id = expected_run_ids[prerequisite_id]
         # An extra Fuzz job is a new campaign surface, not optional evidence.
         # Review and name every campaign before it can qualify a release.
