@@ -6,6 +6,7 @@
 /results/*
 !/results/.gitignore
 !/results/README.md
+# Local upstream test-suite checkouts.
 /upstream/oidf/openid-conformance-suite/
 /upstream/eudi/checkouts/
 /iso/
